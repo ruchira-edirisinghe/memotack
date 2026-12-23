@@ -1,0 +1,4 @@
+• A new welcome screen
+• The About page links to the maker's portfolio
+• Memotack reopens its page if Android stops it to free memory, instead of closing
+• On Android 12 and newer, nothing is copied to a new phone behind your back: pair the phones or restore a backup
