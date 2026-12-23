@@ -1,4 +1,4 @@
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools" tools:ignore="UseCompoundDrawables,NestedWeights"
     android:id="@+id/w_ground" android:layout_width="match_parent" android:layout_height="match_parent"
     android:background="@drawable/w_ground_light" android:gravity="center" android:orientation="vertical" android:padding="10dp">
     <LinearLayout android:id="@+id/w_now" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"

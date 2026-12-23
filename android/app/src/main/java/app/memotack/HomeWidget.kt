@@ -4,10 +4,10 @@ import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
-import android.graphics.Color
 import android.os.Bundle
 import android.view.View
 import android.widget.RemoteViews
+import androidx.core.graphics.toColorInt
 import kotlin.concurrent.thread
 
 /** Home screen widget: the current task, and one tap for each kind of memo. */
@@ -44,7 +44,7 @@ class HomeWidget : AppWidgetProvider() {
             )
             for ((box, label, go) in memos) {
                 v.setInt(box, "setBackgroundResource", if (dark) R.drawable.w_card_dark else R.drawable.w_card_light)
-                v.setTextColor(label, Color.parseColor(if (dark) "#F3F1F8" else "#1A1A1D"))
+                v.setTextColor(label, (if (dark) "#F3F1F8" else "#1A1A1D").toColorInt())
                 v.setOnClickPendingIntent(box, Pin.open(c, go))
             }
             v.setViewVisibility(R.id.w_video, if (s.settings.optBoolean("feature_video", true)) View.VISIBLE else View.GONE)

@@ -6,6 +6,8 @@ import android.net.Uri
 import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
 import android.util.Base64
+import androidx.core.content.edit
+import androidx.core.net.toUri
 import androidx.documentfile.provider.DocumentFile
 import java.io.File
 import java.security.KeyStore
@@ -38,10 +40,10 @@ object Backup {
     fun setUp(c: Context, password: String, folder: Uri) {
         c.contentResolver.takePersistableUriPermission(folder, Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION)
         val x = Cipher.getInstance("AES/GCM/NoPadding").apply { init(Cipher.ENCRYPT_MODE, key()) }
-        prefs(c).edit().putString("pw", Base64.encodeToString(x.iv + x.doFinal(password.toByteArray()), Base64.NO_WRAP)).putString("folder", folder.toString()).commit()
+        prefs(c).edit(commit = true) { putString("pw", Base64.encodeToString(x.iv + x.doFinal(password.toByteArray()), Base64.NO_WRAP)); putString("folder", folder.toString()) }
     }
 
-    fun forget(c: Context) { prefs(c).edit().clear().commit() }
+    fun forget(c: Context) { prefs(c).edit(commit = true) { clear() } }
 
     private fun password(c: Context): String {
         val b = Base64.decode(prefs(c).getString("pw", null) ?: error("Set up backup first"), Base64.NO_WRAP)
@@ -52,7 +54,7 @@ object Backup {
     private fun make(c: Context): File = File(c.cacheDir, "backup.memotack").also { Core.run("backup", "path" to it.path, "password" to password(c), "videos" to false) }
 
     fun toFolder(c: Context) {
-        val dir = DocumentFile.fromTreeUri(c, Uri.parse(prefs(c).getString("folder", null) ?: error("Set up backup first")))
+        val dir = DocumentFile.fromTreeUri(c, (prefs(c).getString("folder", null) ?: error("Set up backup first")).toUri())
         check(dir != null && dir.canWrite()) { "The backup folder is not available. Choose it again." }
         val doc = dir.createFile(TYPE, name()) ?: error("The backup folder cannot be written to")
         try { write(c, doc.uri) } catch (e: Exception) { doc.delete(); throw e }
@@ -62,7 +64,7 @@ object Backup {
     fun write(c: Context, to: Uri) {
         val f = make(c)
         try { c.contentResolver.openOutputStream(to, "wt")!!.use { o -> f.inputStream().use { it.copyTo(o) } } } finally { f.delete() }
-        prefs(c).edit().putLong("last", System.currentTimeMillis()).commit()
+        prefs(c).edit(commit = true) { putLong("last", System.currentTimeMillis()) }
     }
 
     /** Keeps the newest 7, then one a week for 4 more weeks. Touches only files this app named. */
