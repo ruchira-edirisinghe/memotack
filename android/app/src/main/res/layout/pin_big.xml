@@ -1,0 +1,36 @@
+<!-- The pin when it is open: current task with its steps, what comes next, and a button for each kind of memo. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+    <LinearLayout android:id="@+id/p_card" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/pin_card" android:gravity="center_vertical" android:orientation="horizontal"
+        android:paddingStart="16dp" android:paddingTop="11dp" android:paddingEnd="12dp" android:paddingBottom="12dp">
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+            <TextView android:id="@+id/p_label" android:layout_width="match_parent" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:textColor="#F0E4FF" android:textSize="12sp" />
+            <TextView android:id="@+id/p_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="2" android:textColor="#FFFFFF" android:textSize="17sp" android:textStyle="bold" />
+            <LinearLayout android:id="@+id/p_steps" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:gravity="center_vertical" android:orientation="horizontal">
+                <ProgressBar android:id="@+id/p_bar" style="@android:style/Widget.ProgressBar.Horizontal" android:layout_width="0dp" android:layout_height="6dp" android:layout_weight="1" android:minHeight="6dp" android:progressDrawable="@drawable/pin_bar" />
+                <TextView android:id="@+id/p_count" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:includeFontPadding="false" android:textColor="#FFFFFF" android:textSize="12sp" />
+            </LinearLayout>
+        </LinearLayout>
+        <TextView android:id="@+id/p_done" android:layout_width="wrap_content" android:layout_height="40dp" android:layout_marginStart="12dp" android:background="@drawable/w_done" android:drawableStart="@drawable/pin_check" android:drawablePadding="6dp"
+            android:gravity="center" android:paddingStart="12dp" android:paddingEnd="16dp" android:text="@string/w_done" android:textColor="#1F0B36" android:textStyle="bold" />
+        <ImageView android:id="@+id/p_clear" android:layout_width="46dp" android:layout_height="46dp" android:importantForAccessibility="no" android:src="@drawable/pin_clear" android:visibility="gone" />
+    </LinearLayout>
+    <TextView android:id="@+id/p_next" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginHorizontal="4dp" android:layout_marginTop="7dp" android:ellipsize="end" android:maxLines="1" android:textColor="@color/pin_text" android:textSize="13sp" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="7dp" android:orientation="horizontal">
+        <LinearLayout android:id="@+id/p_note" style="@style/PinMemo" android:contentDescription="@string/w_note">
+            <ImageView android:layout_width="26dp" android:layout_height="26dp" android:importantForAccessibility="no" android:src="@drawable/w_note" />
+            <TextView style="@style/PinMemoLabel" android:text="@string/w_note" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/p_mic" style="@style/PinMemo" android:contentDescription="@string/w_mic">
+            <ImageView android:layout_width="26dp" android:layout_height="26dp" android:importantForAccessibility="no" android:src="@drawable/w_mic" />
+            <TextView style="@style/PinMemoLabel" android:text="@string/w_mic" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/p_camera" style="@style/PinMemo" android:contentDescription="@string/w_camera">
+            <ImageView android:layout_width="26dp" android:layout_height="26dp" android:importantForAccessibility="no" android:src="@drawable/w_camera" />
+            <TextView style="@style/PinMemoLabel" android:text="@string/w_camera" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/p_video" style="@style/PinMemo" android:contentDescription="@string/w_video">
+            <ImageView android:layout_width="26dp" android:layout_height="26dp" android:importantForAccessibility="no" android:src="@drawable/w_video" />
+            <TextView style="@style/PinMemoLabel" android:text="@string/w_video" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>
