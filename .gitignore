@@ -13,6 +13,7 @@ dist/
 # Working pictures: only the logo and store icon are kept
 art/*
 !art/logo.png
+!art/tack.png
 !art/icon-rounded.png
 !art/play-icon-512.png
 !art/readme/
