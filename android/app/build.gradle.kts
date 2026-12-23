@@ -12,11 +12,12 @@ val key = Properties().apply { rootProject.file("keystore.properties").takeIf { 
 android {
     namespace = "app.memotack"
     compileSdk = 36
+    ndkVersion = "27.3.13750724"
     defaultConfig {
         applicationId = "app.memotack"
         minSdk = 26
         targetSdk = 36
-        versionCode = 2
+        versionCode = 3
         versionName = "0.2.0"
     }
     signingConfigs {
@@ -27,7 +28,16 @@ android {
             keyPassword = key.getProperty("keyPassword")
         }
     }
-    buildTypes { release { signingConfig = signingConfigs.findByName("release") } }
+    buildTypes {
+        release {
+            signingConfig = signingConfigs.findByName("release")
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
+            // Goes into the bundle only, so crash reports on Google Play can be read.
+            ndk.debugSymbolLevel = "SYMBOL_TABLE"
+        }
+    }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
