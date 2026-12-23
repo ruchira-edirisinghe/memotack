@@ -1,0 +1,5 @@
+<!-- What shows before the page is ready: the same ground and logo as the preloader. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/ground" />
+    <item android:drawable="@drawable/ic_fg" android:width="200dp" android:height="200dp" android:gravity="center" />
+</layer-list>

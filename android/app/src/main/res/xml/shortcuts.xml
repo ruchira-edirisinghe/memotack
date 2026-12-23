@@ -1,0 +1,8 @@
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="voice" android:icon="@drawable/ic_pin" android:shortcutShortLabel="@string/voice">
+        <intent android:action="app.memotack.VOICE" android:targetPackage="app.memotack" android:targetClass="app.memotack.MainActivity" />
+    </shortcut>
+    <shortcut android:shortcutId="text" android:icon="@drawable/ic_pin" android:shortcutShortLabel="@string/text">
+        <intent android:action="app.memotack.TEXT" android:targetPackage="app.memotack" android:targetClass="app.memotack.MainActivity" />
+    </shortcut>
+</shortcuts>

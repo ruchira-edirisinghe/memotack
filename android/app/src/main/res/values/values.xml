@@ -1,0 +1,35 @@
+<resources>
+    <color name="pin">#8B3FE0</color>
+    <color name="ground">#F4F3F7</color>
+    <style name="App" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@drawable/opening</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+    <style name="Invisible" parent="android:Theme.Translucent.NoTitleBar" />
+    <style name="WidgetMemo">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">68dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_margin">2dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:background">@drawable/w_card_light</item>
+    </style>
+    <style name="WidgetLabel">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">#1A1A1D</item>
+    </style>
+    <string name="w_note">Text</string>
+    <string name="w_mic">Voice</string>
+    <string name="w_camera">Photo</string>
+    <string name="w_video">Video</string>
+    <string name="w_done">Done</string>
+    <string name="w_about">Your current task, and one tap to add a text, voice, photo or video memo</string>
+    <string name="voice">Voice note</string>
+    <string name="text">New task</string>
+</resources>
