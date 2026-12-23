@@ -73,3 +73,12 @@ cd android && ./gradlew assembleDebug
 cargo test -p memotack-core                  # data, sync, pairing, backup
 cd relay && npm install && cd .. && sh tests/relay.sh   # the server, in Cloudflare's local runtime
 ```
+
+## Licence, privacy and security
+
+- [MIT licence](LICENSE)
+- [Privacy policy](PRIVACY.md)
+- [Security](SECURITY.md): how data is protected, its limits, and how to report a problem privately
+- [Open source parts](THIRD-PARTY-NOTICES.txt) inside the apps. After changing a dependency, run `py tools/notices.py`.
+
+The same documents are in the app under Settings > About.
