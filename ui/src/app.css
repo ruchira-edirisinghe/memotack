@@ -1,12 +1,14 @@
 /* Soft grey ground, thick rounded cards that sit above it, one lilac accent. */
 :root{--bg:#F4F3F7;--card:#FFF;--fg:#1A1A1D;--mute:#67646F;--line:#E4E1EA;--soft:#ECE9F2;--acc:#7F3FF0;--on:#FFF;--link:#6D28D9;--ink:#1A1A1D;--edge:#8C8796;--bad:#C62A2F;--ok:#2A7D5F;
---lift:0 1px 2px #1a1a1d0f,0 10px 24px -8px #1a1a1d2b;--drop:#1a1a1d80;--bevel:inset 0 2px 3px #ffffff70,inset 0 -6px 12px #0000001f}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#131316;--card:#1F1F24;--fg:#F3F1F8;--mute:#A9A5B4;--line:#33323B;--soft:#2A2930;--link:#CFA6FF;--ink:#3A3A42;--edge:#7C7789;--bad:#FF9592;--ok:#74CE9C;--lift:0 1px 2px #0006,0 12px 26px -8px #000a;--drop:#000d;color-scheme:dark}}
-:root[data-theme=dark]{--bg:#131316;--card:#1F1F24;--fg:#F3F1F8;--mute:#A9A5B4;--line:#33323B;--soft:#2A2930;--link:#CFA6FF;--ink:#3A3A42;--edge:#7C7789;--bad:#FF9592;--ok:#74CE9C;--lift:0 1px 2px #0006,0 12px 26px -8px #000a;--drop:#000d;color-scheme:dark}
+--lift:0 1px 2px #1a1a1d0f,0 10px 24px -8px #1a1a1d2b;--drop:#1a1a1d80;--dim:#87868A;--bevel:inset 0 2px 3px #ffffff70,inset 0 -6px 12px #0000001f}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#131316;--card:#1F1F24;--fg:#F3F1F8;--mute:#A9A5B4;--line:#33323B;--soft:#2A2930;--link:#CFA6FF;--ink:#3A3A42;--edge:#7C7789;--bad:#FF9592;--ok:#74CE9C;--lift:0 1px 2px #0006,0 12px 26px -8px #000a;--drop:#000d;--dim:#17171A;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#131316;--card:#1F1F24;--fg:#F3F1F8;--mute:#A9A5B4;--line:#33323B;--soft:#2A2930;--link:#CFA6FF;--ink:#3A3A42;--edge:#7C7789;--bad:#FF9592;--ok:#74CE9C;--lift:0 1px 2px #0006,0 12px 26px -8px #000a;--drop:#000d;--dim:#17171A;color-scheme:dark}
 :root[data-theme=light]{color-scheme:light}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{background:var(--bg);color:var(--fg);font-family:"Figtree Variable","Segoe UI",sans-serif;-webkit-text-size-adjust:none}
 html,.sheet,.w ul{scrollbar-width:thin;scrollbar-color:var(--edge) transparent}html{scrollbar-gutter:stable}.widget{scrollbar-gutter:auto}
+/* The strip kept free for the scrollbar gets as dark as the rest when a pop-up is open. */
+html:has(dialog[open]):not(:has(.hello)){background:var(--dim)}html:has(dialog[open]):not(:has(.hello)) body{background:var(--bg);min-height:100dvh}
 body{margin:0;font-size:1rem;line-height:1.4;overflow-x:hidden}
 h1,h2,h3,p{margin:0}h1,h2{letter-spacing:-.025em;line-height:1.15}
 button,input,select,textarea{font:inherit;color:inherit}
