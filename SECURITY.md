@@ -18,7 +18,7 @@ Say what you did, what happened, and which version you used. Fixes are made for 
 - **Backups:** the whole file is encrypted with your password, in the open age format.
 - **Saved backup password:** kept with Android Keystore on the phone and in Windows Credential Manager on the PC.
 - **Cloudflare key:** used once to create the server and never saved.
-- **Phone backups:** Android's own cloud backup is switched off for Memotack.
+- **Phone backups:** Android's own cloud backup, and the direct copy to a new phone, are switched off for Memotack.
 
 ## What it does not protect against
 
