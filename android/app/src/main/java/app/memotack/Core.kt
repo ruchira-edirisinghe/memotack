@@ -12,6 +12,9 @@ class Task(o: JSONObject, val files: List<String>) {
     val strength: String? = if (o.isNull("strength")) null else o.getString("strength")
     val sorted = o.optBoolean("sorted")
     val open = o.optString("status") == "open"
+    private val list = o.optJSONArray("steps")
+    val steps = list?.length() ?: 0
+    val stepsDone = (0 until steps).count { list!!.getJSONObject(it).optBoolean("done") }
 }
 
 class State(o: JSONObject) {

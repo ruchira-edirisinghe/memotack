@@ -8,11 +8,14 @@ import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.graphics.BitmapFactory
 import android.media.AudioAttributes
 import android.media.RingtoneManager
 import android.net.Uri
 import android.os.Build
 import android.text.format.DateUtils
+import android.view.View
+import android.widget.RemoteViews
 import androidx.core.app.NotificationCompat
 import androidx.core.app.RemoteInput
 import java.text.DateFormat
@@ -76,15 +79,47 @@ object Pin {
         b.setContentTitle(now?.let { "Now: ${it.title}" } ?: "Nothing waiting").setContentText(
             next?.let { "Next: ${it.title}" + (it.due?.let { d -> ", ${time(d)}" } ?: "") + if (more > 0) ". $more more" else "" } ?: "Tap Add when something comes up",
         )
-        if (now != null) b.addAction(0, "Done", action(c, ActionReceiver.DONE, now.id))
+        b.setStyle(NotificationCompat.DecoratedCustomViewStyle())
+            .setCustomContentView(card(c, s, R.layout.pin_small)).setCustomBigContentView(card(c, s, R.layout.pin_big))
         // Typing straight into the notification needs a mutable intent. It targets our own receiver only.
         val add = PendingIntent.getBroadcast(
             c, 0, Intent(c, ActionReceiver::class.java).setAction(ActionReceiver.ADD),
             PendingIntent.FLAG_UPDATE_CURRENT or if (Build.VERSION.SDK_INT >= 31) PendingIntent.FLAG_MUTABLE else 0,
         )
-        b.addAction(NotificationCompat.Action.Builder(0, "Add", add).addRemoteInput(RemoteInput.Builder(ActionReceiver.TEXT).setLabel("What is it?").build()).build())
-        b.addAction(0, "Voice", open(c, "voice"))
+        b.addAction(NotificationCompat.Action.Builder(0, "Type a task", add).addRemoteInput(RemoteInput.Builder(ActionReceiver.TEXT).setLabel("What is it?").build()).build())
         return b.build()
+    }
+
+    /** The pin's own look. Title and text above stay set for watches, screen readers and older shades. */
+    fun card(c: Context, s: State, layout: Int): RemoteViews {
+        val big = layout == R.layout.pin_big
+        val v = RemoteViews(c.packageName, layout)
+        val now = s.open.firstOrNull()
+        val next = s.open.getOrNull(1)
+        val at = now?.due?.let { if (it < System.currentTimeMillis()) "Was due ${whenText(c, it)}" else whenText(c, it) }
+        v.setTextViewText(R.id.p_title, now?.title ?: "All clear")
+        v.setTextViewText(R.id.p_label, when {
+            now == null -> "Nothing is waiting"
+            big -> listOfNotNull("Now", at).joinToString("  \u2022  ")
+            else -> listOfNotNull(at, next?.let { "then ${it.title}" }).joinToString(", ").ifEmpty { "Now" }
+        })
+        v.setViewVisibility(R.id.p_done, if (now == null) View.GONE else View.VISIBLE)
+        if (now != null) v.setOnClickPendingIntent(R.id.p_done, action(c, ActionReceiver.DONE, now.id))
+        v.setOnClickPendingIntent(R.id.p_card, open(c, now?.let { "task:${it.id}" } ?: "home"))
+        if (!big) return v
+        v.setViewVisibility(R.id.p_clear, if (now == null) View.VISIBLE else View.GONE)
+        val steps = now?.steps ?: 0
+        v.setViewVisibility(R.id.p_steps, if (steps > 0) View.VISIBLE else View.GONE)
+        if (now != null && steps > 0) {
+            v.setProgressBar(R.id.p_bar, steps, now.stepsDone, false)
+            v.setTextViewText(R.id.p_count, "${now.stepsDone} of $steps")
+        }
+        val more = (s.open.size - 2).coerceAtLeast(0)
+        v.setViewVisibility(R.id.p_next, if (next == null) View.GONE else View.VISIBLE)
+        if (next != null) v.setTextViewText(R.id.p_next, "Next: ${next.title}" + (next.due?.let { ", ${whenText(c, it)}" } ?: "") + if (more > 0) "  +$more" else "")
+        for ((id, go) in listOf(R.id.p_note to "text", R.id.p_mic to "voice", R.id.p_camera to "photo", R.id.p_video to "video")) v.setOnClickPendingIntent(id, open(c, go))
+        v.setViewVisibility(R.id.p_video, if (s.settings.optBoolean("feature_video", true)) View.VISIBLE else View.GONE)
+        return v
     }
 
     fun remind(c: Context, t: Task, s: State, strength: String) {
@@ -94,6 +129,7 @@ object Pin {
             .setCategory(if (alarm) NotificationCompat.CATEGORY_ALARM else NotificationCompat.CATEGORY_REMINDER)
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setContentTitle(t.title).setContentText("It is time. Done, or later?")
+            .setLargeIcon(BitmapFactory.decodeResource(c.resources, R.drawable.pin_bell))
             .setContentIntent(open(c, "task:${t.id}"))
             .addAction(0, "Done", action(c, ActionReceiver.DONE, t.id))
             .addAction(0, "Snooze", action(c, ActionReceiver.SNOOZE, t.id))

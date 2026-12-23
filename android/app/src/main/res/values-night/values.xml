@@ -1,5 +1,7 @@
 <resources>
     <color name="ground">#131316</color>
+    <color name="pin_text">#E9E5F2</color>
+    <color name="pin_chip">#29C9A6FF</color>
     <style name="App" parent="android:Theme.Material.NoActionBar">
         <item name="android:windowBackground">@drawable/opening</item>
         <item name="android:statusBarColor">@android:color/transparent</item>

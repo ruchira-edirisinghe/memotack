@@ -1,3 +1,7 @@
-<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
-    <group android:rotation="25" android:pivotX="12" android:pivotY="12"><path android:fillColor="#FFFFFF" android:fillType="evenOdd" android:pathData="M12,1.5a7,6.2 0 1,0 0.01,0zM8.3,7.8l1.1,-1.1l1.8,1.7l3.5,-3.6l1.1,1.1l-4.6,4.7zM8.8,13.8h6.4l1.3,3.2h-3.3l-1.2,5.5l-1.2,-5.5H7.5z" /></group>
+<!-- Status bar icon: the tack through a checked card, the same shape as ic_mono. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="78" android:viewportHeight="78">
+    <group android:translateX="-16" android:translateY="-18">
+        <group android:rotation="8" android:pivotX="54" android:pivotY="64"><path android:fillColor="#FFFFFF" android:fillType="evenOdd" android:pathData="M42,47h9l-1.500,9l7,-9h9.500a9,9 0 0,1 9,9v18a9,9 0 0,1 -9,9h-24a9,9 0 0,1 -9,-9v-18a9,9 0 0,1 9,-9zM43.600,67.200l8.400,8.300l14.800,-15.600l-3.800,-3.600l-11.100,11.700l-4.600,-4.600z" /></group>
+        <group android:rotation="26" android:pivotX="62" android:pivotY="38"><path android:fillColor="#FFFFFF" android:pathData="M55,22h14a3,3 0 0,1 0,6.500h-2l1.300,8.500c3,1 4.700,3 4.700,5.500h-22c0,-2.500 1.700,-4.500 4.700,-5.500l1.300,-8.500h-2a3,3 0 0,1 0,-6.500zM60.300,44h3.400l-1.700,9z" /></group>
+    </group>
 </vector>
