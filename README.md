@@ -1,48 +1,107 @@
-<p align="center"><img src="art/icon-rounded.png" width="110" alt="Memotack logo"></p>
-<h1 align="center">Memotack</h1>
-<p align="center">Things get told to you. Memotack holds on to them.</p>
+<p align="center"><img src="art/readme/banner.webp" width="100%" alt="Memotack. Things get told to you. Memotack holds on to them."></p>
 
-A free task and reminder app for Android and Windows, made for people who forget what they were just told. Your current task stays in view: as a pinned notification on the phone and as a small widget on the PC.
+<p align="center">
+  <a href="https://github.com/ruchira-edirisinghe/memotack/releases/latest"><img src="https://img.shields.io/github/v/release/ruchira-edirisinghe/memotack?label=download&color=7C3AED&style=for-the-badge" alt="Latest release"></a>
+  <img src="https://img.shields.io/badge/Android-8%2B-7ED321?style=for-the-badge&logo=android&logoColor=white" alt="Android 8 or newer">
+  <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-5B12D6?style=for-the-badge" alt="Windows 10 and 11">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-2B2833?style=for-the-badge" alt="MIT licence"></a>
+</p>
 
-![Home, daily tasks, adding a memo, dark mode and a task](art/readme/screens.webp)
+<p align="center">
+  <b>Someone tells you something. Two minutes later it is gone.</b><br>
+  Memotack is a free task and reminder app for that moment. Catch it in seconds,<br>
+  then keep it in front of you, on your phone and your PC, until it is done.
+</p>
+
+<p align="center">
+  <a href="#get-it">Get it</a> &nbsp;•&nbsp;
+  <a href="#what-it-does">What it does</a> &nbsp;•&nbsp;
+  <a href="#phone-and-pc-together">Sync</a> &nbsp;•&nbsp;
+  <a href="#your-privacy">Privacy</a> &nbsp;•&nbsp;
+  <a href="#build-it-yourself">Build it</a>
+</p>
+
+<p align="center">
+  <img src="art/readme/home.webp" width="24%" alt="Home screen with today's tasks">
+  <img src="art/readme/pin.webp" width="24%" alt="The current task pinned in the notifications">
+  <img src="art/readme/capture.webp" width="24%" alt="Adding a task by typing, talking or taking a photo">
+  <img src="art/readme/remind.webp" width="24%" alt="Choosing how strongly a reminder insists">
+</p>
+
+## Get it
+
+| | Download | Good to know |
+|---|---|---|
+| **Android** | [`Memotack-android.apk`](https://github.com/ruchira-edirisinghe/memotack/releases/latest) | Android 8 or newer, 64-bit. Your phone asks you to allow installs from your browser. |
+| **Windows** | [`Memotack-windows-setup.exe`](https://github.com/ruchira-edirisinghe/memotack/releases/latest) | Windows 10 or 11. If Windows says "unknown publisher", choose **More info**, then **Run anyway**. |
+
+A Google Play version is on its way. Memotack is free, with no account to create.
 
 ## What it does
 
-- **Catch it fast:** text, voice, photo or video. Type "call the bank tomorrow 4pm" and the reminder is set.
-- **Keep it in view:** a pinned notification that is there only while something is waiting, always, or never. You choose.
-- **Widgets:** your current task and one button for each kind of memo, on the phone's home screen and on the desktop.
-- **Reminders that insist:** once, every 10 minutes until answered, or like an alarm with a full screen page.
-- **Phone and PC stay the same:** pair them with a short code. Edits made offline are merged later.
-- **Backup and restore:** one encrypted file, protected by your password.
-- **Your look:** light and dark mode, colours, text size, name and picture, and features you can switch off.
-- **No account, no ads, no tracking.**
+| | |
+|---|---|
+| ⚡ **Catch it fast** | Type, talk, or take a photo or video. Write "call the bank tomorrow 4pm" and the reminder is set. |
+| 📌 **Keep it in view** | Your current task is pinned in your notifications, with its steps and what comes next. Show it always, only while something is waiting, or never. |
+| 🔔 **Reminders that insist** | Once, every 10 minutes until you answer, or like an alarm with a full screen page. |
+| 🧩 **Widgets** | Your task and one button for each kind of memo, on your home screen and your desktop. |
+| 👣 **Small steps** | Break a task down, note who asked for it, and keep personal and office things apart. |
+| 🎨 **Yours to shape** | Light and dark mode, colours, text size, your name and picture. Switch off what you do not use. |
+| 💾 **Backup** | One encrypted file that only your password opens. |
 
-## How sync works
+<p align="center">
+  <img src="art/readme/widget.webp" width="24%" alt="The home screen widget in light and dark">
+  <img src="art/readme/day.webp" width="24%" alt="The day at a glance">
+  <img src="art/readme/pc.webp" width="24%" alt="Phone and PC with the same tasks">
+  <img src="art/readme/dark.webp" width="24%" alt="Dark mode">
+</p>
 
-Choose one in Settings:
+## Phone and PC together
+
+<p align="center"><img src="art/readme/desktop.webp" width="100%" alt="The desktop widget in light and dark"></p>
+
+1. On one device, open **Settings > Sync > Add a device**. It shows a short code.
+2. On the other, tap **Type a code** and enter it.
+
+That is all. Changes made offline are merged later. You choose how they talk:
 
 | Way | What it needs |
 |---|---|
-| Same Wi-Fi | Nothing. Devices find each other and talk directly. |
-| Wi-Fi and my server | Your own free Cloudflare server for when you are away from home. |
-| Only my server | The same server, always. |
-| Only this device | Nothing leaves the device. |
+| **Same Wi-Fi** | Nothing. Devices find each other and talk directly. |
+| **Wi-Fi and my server** | Your own free server, for when you are away from home. |
+| **Only my server** | The same server, always. |
+| **Only this device** | Nothing leaves the device. |
 
-### Your own free server
+<details>
+<summary><b>Set up your own free server</b> (optional)</summary>
+<br>
 
 There is no shared server. Each person can run their own on Cloudflare's free plan, and the app sets it up:
 
-1. In the app, open Settings > Set up my own free server, and tap the link to Cloudflare.
-2. Create the key with the permissions already filled in, and copy it.
+1. In the app, open **Settings > Set up my own free server** and tap the link to Cloudflare.
+2. Create the key, with the permissions already filled in, and copy it.
 3. Paste it in the app. The app creates the server, uses the key once and does not save it.
 
-Other devices join with a code. Everything is encrypted on your device before it is sent, so the server only sees sizes and times. Removing a device gives the others a new key.
+Your other devices join with a code. Removing a device gives the others a new key.
 
-## Status
+</details>
 
-Early version. It works on the devices it was tested on, but it is not in any store yet. Keep a backup.
+## Your privacy
 
-## Build it
+- **No account, no ads, no analytics, no tracking.**
+- Your tasks stay on your devices.
+- If you use your own server, everything is encrypted before it leaves your device. The server only sees sizes and times.
+
+Read the [privacy policy](PRIVACY.md), or see [how your data is protected](SECURITY.md) and how to report a problem privately.
+
+> [!NOTE]
+> Memotack is still young. It works on the devices it was tested on, but please keep a backup.
+
+## Build it yourself
+
+<details>
+<summary><b>What is in each folder</b></summary>
+<br>
 
 | Folder | What is in it |
 |---|---|
@@ -53,7 +112,9 @@ Early version. It works on the devices it was tested on, but it is not in any st
 | `relay/` | The Cloudflare server |
 | `tests/` | Server tests, and tests that drive a real phone and PC together |
 
-You need Rust, Node.js, and for Android JDK 17+ with SDK and NDK 27. The scripts expect Windows with Git Bash.
+</details>
+
+You need Rust, Node.js, and for Android JDK 17+ with the SDK and NDK 27. The scripts expect Windows with Git Bash.
 
 ```sh
 cd ui && npm install && npm run build && cd ..
@@ -67,18 +128,21 @@ sh android/build-core.sh
 cd android && ./gradlew assembleDebug
 ```
 
-## Test it
+Run the tests:
 
 ```sh
-cargo test -p memotack-core                  # data, sync, pairing, backup
+cargo test -p memotack-core                             # data, sync, pairing, backup
 cd relay && npm install && cd .. && sh tests/relay.sh   # the server, in Cloudflare's local runtime
 ```
 
-## Licence, privacy and security
+After changing a dependency, run `py tools/notices.py` to refresh the list of open source parts.
 
-- [MIT licence](LICENSE)
-- [Privacy policy](PRIVACY.md)
-- [Security](SECURITY.md): how data is protected, its limits, and how to report a problem privately
-- [Open source parts](THIRD-PARTY-NOTICES.txt) inside the apps. After changing a dependency, run `py tools/notices.py`.
+## Licence
 
-The same documents are in the app under Settings > About.
+[MIT](LICENSE). Memotack is built with [open source parts](THIRD-PARTY-NOTICES.txt), listed in the app too under **Settings > About**.
+
+<p align="center"><br>
+  <img src="art/icon-rounded.png" width="72" alt=""><br>
+  <b>Made by <a href="https://github.com/ruchira-edirisinghe">Ruchira Edirisinghe</a></b><br>
+  Useful to you? A star helps other people find it.
+</p>
