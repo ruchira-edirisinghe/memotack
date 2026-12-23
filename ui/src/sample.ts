@@ -37,9 +37,9 @@ export function answer(i: any): any {
     case "add": { const id = "n" + v; s.tasks.push({ id, title: "", status: "open", created: Date.now(), ...i.fields }); return ok({ id }); }
     case "set": if (i.kind === "task") Object.assign(task!, i.fields); if (i.kind === "profile") s.profile = { ...s.profile, ...i.fields }; if (i.kind === "space") { const o = s.spaces.find((x) => x.id === i.id); o ? Object.assign(o, i.fields) : s.spaces.push({ id: i.id, ...i.fields }); } return ok();
     case "setting": s.settings[i.id] = i.value; return ok();
-    case "done": Object.assign(task!, { status: "done", done_at: Date.now() }); return ok();
+    case "done": Object.assign(task!, { status: "done", done_at: Date.now(), now_at: null }); return ok();
     case "undone": Object.assign(task!, { status: i.status ?? "open", done_at: null }); return ok();
-    case "snooze": task!.due = Date.now() + i.minutes * 6e4; return ok();
+    case "snooze": Object.assign(task!, { due: Date.now() + i.minutes * 6e4, now_at: null }); return ok();
     case "new_code": s.pairing = true; return ok({ code: "7KMP 4XRD" });
     case "cancel_code": s.pairing = false; return ok();
     case "bin": return s.tasks.filter((x) => x.deleted);

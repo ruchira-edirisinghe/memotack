@@ -26,12 +26,15 @@ export function whenLine(t: Task, day?: Date) {
   return t.due ? at(t.due) : "Any time";
 }
 
+/** Opens a task again, also as the task for now if it was that. */
+export const unfinish = (t: Task) => call("undone", { id: t.id, status: t.status }).then(() => t.now_at && call("set", { kind: "task", id: t.id, fields: { now_at: t.now_at } }));
+
 /** Everything a card can do, each with a way back. */
 export function acts(s: State, say: Say) {
   const put = (id: string, fields: Partial<Task>) => call("set", { kind: "task", id, fields }).catch((e) => say(e.message));
   return {
     put,
-    finish: (t: Task) => call("done", { id: t.id }).then(() => say("Done: " + name(t, s), () => call("undone", { id: t.id, status: t.status })), (e) => say(e.message)),
+    finish: (t: Task) => call("done", { id: t.id }).then(() => say("Done: " + name(t, s), () => unfinish(t)), (e) => say(e.message)),
     reopen: (t: Task) => call("undone", { id: t.id, status: t.waiting_on ? "waiting" : "open" }).then(() => say("Open again: " + name(t, s)), (e) => say(e.message)),
     snooze: (t: Task) => {
       const minutes = s.settings.snooze ?? 10;
