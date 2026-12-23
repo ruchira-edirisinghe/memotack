@@ -63,8 +63,10 @@ export function useApp(minimum: number) {
 }
 export const time = (ms: number) => new Date(ms).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
 export const sameDay = (a: number | Date, b: number | Date) => new Date(a).toDateString() === new Date(b).toDateString();
-export function when(ms: number) {
+export function dayName(ms: number) {
   const d = Math.round((new Date(ms).setHours(0, 0, 0, 0) - new Date().setHours(0, 0, 0, 0)) / 864e5);
-  const day = d === 0 ? "Today" : d === 1 ? "Tomorrow" : d === -1 ? "Yesterday" : new Date(ms).toLocaleDateString([], { weekday: "short", day: "numeric", month: "short" });
-  return `${day}, ${time(ms)}`;
+  return d === 0 ? "Today" : d === 1 ? "Tomorrow" : d === -1 ? "Yesterday" : new Date(ms).toLocaleDateString([], { weekday: "short", day: "numeric", month: "short" });
 }
+export const when = (ms: number) => `${dayName(ms)}, ${time(ms)}`;
+/** Whether this device writes 4:00 PM instead of 16:00. */
+export const twelve = !!new Intl.DateTimeFormat([], { hour: "numeric" }).resolvedOptions().hour12;

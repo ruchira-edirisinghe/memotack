@@ -1,18 +1,19 @@
 import { useState } from "react";
 import { Camera, ChevronLeft } from "lucide-react";
 import { call, shrink, type Host, type State } from "./bridge";
+import { TINTS } from "./cards";
 import { Hello } from "./Hello";
 import { LegalSheet } from "./Legal";
 import { Choice, Options, type Option } from "./Pop";
 import { Server, setWay, ShowCode, TypeCode, way, WAYS } from "./Sync";
+import { time } from "./useApp";
 
 export const THEMES: Option[] = [["system", "Same as device"], ["light", "Light"], ["dark", "Dark"]];
-export const COLOURS: Option[] = ["lilac", "green", "blue", "coral"].map((c) => [c, c[0].toUpperCase() + c.slice(1), undefined, c]);
-export const SPACE_COLOURS: Option[] = ["lilac", "green", "black", "blue", "coral"].map((c) => [c, c[0].toUpperCase() + c.slice(1), undefined, c]);
+export const COLOURS = TINTS.filter((x) => ["lilac", "green", "blue", "coral"].includes(x[0]));
 export const SIZES: Option[] = [[0.9, "Small"], [1, "Normal"], [1.15, "Large"], [1.3, "Largest"]];
 export const STRENGTHS: Option[] = [["gentle", "Once", "One notification"], ["persistent", "Repeat until answered", "Every 10 minutes, up to an hour"], ["alarm", "Ring like an alarm", "With sound and a full screen page"]];
 export const SNOOZES: Option[] = [[5, "5 minutes"], [10, "10 minutes"], [30, "30 minutes"], [60, "1 hour"]];
-export const EVENINGS: Option[] = [[false, "Off"], ...[18, 19, 20, 21, 22].map((h): Option => [h, h + ":00"])];
+export const EVENINGS: Option[] = [[false, "Off"], ...[18, 19, 20, 21, 22].map((h): Option => [h, time(new Date(2024, 0, 1, h).getTime())])];
 export const PINS: Option[] = [["tasks", "Only when something is waiting", "Goes away when everything is done"], ["always", "Always", "Stays on top even with nothing to do"], [false, "Never"]];
 export const pinMode = (v: any) => (v === false || v === "always" ? v : "tasks");
 
@@ -74,5 +75,5 @@ export function Start({ s, host, refresh, say }: { s: State; host: Host; refresh
 }
 export function SpaceRow({ x }: { x: State["spaces"][0] }) {
   const set = (fields: object) => call("set", { kind: "space", id: x.id, fields });
-  return <div className="row"><input id={"sp-" + x.id} key={x.name} defaultValue={x.name} aria-label="Space name" onBlur={(e) => e.target.value.trim() && e.target.value.trim() !== x.name && set({ name: e.target.value.trim() })} /><Choice bare id={"spc-" + x.id} label={x.name + " colour"} value={x.colour} options={SPACE_COLOURS} pick={(colour) => set({ colour })} /></div>;
+  return <div className="row"><input id={"sp-" + x.id} key={x.name} defaultValue={x.name} aria-label="Space name" onBlur={(e) => e.target.value.trim() && e.target.value.trim() !== x.name && set({ name: e.target.value.trim() })} /><Choice bare id={"spc-" + x.id} label={x.name + " colour"} value={x.colour} options={TINTS} pick={(colour) => set({ colour })} /></div>;
 }

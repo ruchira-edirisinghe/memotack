@@ -2,7 +2,7 @@
 export type Task = {
   id: string; title: string; note?: string; status: "open" | "waiting" | "done" | "dropped"; space?: string; due?: number | null;
   strength?: "gentle" | "persistent" | "alarm"; repeat?: string | null; steps?: { text: string; done: boolean }[]; asked_by?: string;
-  waiting_on?: string; now_at?: number | null; sorted?: boolean; created: number; done_at?: number; deleted?: number | null; snoozes?: number;
+  waiting_on?: string; colour?: string; now_at?: number | null; sorted?: boolean; created: number; done_at?: number; deleted?: number | null; snoozes?: number;
 };
 export type FileItem = { id: string; task: string; kind: "voice" | "photo" | "video" | "file"; mime: string; sha: string; bytes: number; seconds?: number; name?: string; keep?: boolean; here: boolean };
 export type Space = { id: string; name: string; colour: string; position: number };
