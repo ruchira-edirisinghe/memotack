@@ -1,4 +1,8 @@
+• Every page is reworked and easier to read
+• Each task has its own dark colour with white text. Change it on the task page
+• Sort tasks by time, newest, loudest reminder, space or name
+• Undo after Done, Snooze and Delete
+• Late tasks are marked and come first
+• Settings are split into short pages, with a bin for deleted tasks
 • A new welcome screen
-• The About page links to the maker's portfolio
-• Memotack reopens its page if Android stops it to free memory, instead of closing
-• On Android 12 and newer, nothing is copied to a new phone behind your back: pair the phones or restore a backup
+• Memotack reopens its page if Android stops it to free memory
