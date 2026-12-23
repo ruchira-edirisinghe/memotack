@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, ExternalLink } from "lucide-react";
 import { version } from "../../desktop/tauri.conf.json";
 import licence from "../../LICENSE?raw";
 import privacy from "../../PRIVACY.md?raw";
 import security from "../../SECURITY.md?raw";
+import { call } from "./bridge";
 import { Sheet } from "./Pop";
 
 /** Shows the same documents that are on GitHub, so the two never differ. Works offline. */
@@ -38,7 +39,8 @@ export function LegalSheet({ name, close }: { name: DocName; close: () => void }
 export function About() {
   const [open, setOpen] = useState<DocName>();
   return <section><h2>About</h2>
-    <div className="maker"><img src="./art/logo.webp" alt="" /><p><small>Made by</small><b>Ruchira Edirisinghe</b><span>The idea, the design and the app are my own work.</span></p></div>
+    <div className="maker"><img src="./art/logo.webp" alt="" /><p><small>Made by</small><b>Ruchira Edirisinghe</b><span>The idea, the design and the app are my own work.</span></p>
+      <button id="portfolio" type="button" onClick={() => call("native.open_portfolio")}>See my portfolio<ExternalLink aria-label="opens in your browser" /></button></div>
     <div className="row"><span>Memotack {version}<small>github.com/ruchira-edirisinghe/memotack</small></span></div>
     {(Object.keys(DOCS) as DocName[]).map((n) => <button className="row" key={n} onClick={() => setOpen(n)}><span>{DOCS[n][0]}<small>{DOCS[n][1]}</small></span><ChevronRight /></button>)}
     {open && <LegalSheet name={open} close={() => setOpen(undefined)} />}

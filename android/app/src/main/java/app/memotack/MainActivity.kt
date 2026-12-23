@@ -261,6 +261,10 @@ class MainActivity : ComponentActivity() {
         catch (e: ActivityNotFoundException) { startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, "package:$packageName".toUri())) }
     }
 
+    private fun browse(page: String) = runOnUiThread {
+        runCatching { startActivity(Intent(Intent.ACTION_VIEW, page.toUri())) }.onFailure { Toast.makeText(this, "No browser was found", Toast.LENGTH_SHORT).show() }
+    }
+
     private fun native(what: String, o: JSONObject): JSONObject {
         val r = JSONObject()
         when (what) {
@@ -278,8 +282,9 @@ class MainActivity : ComponentActivity() {
             "ask_battery" -> setting(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS, own = false)
             "live" -> { LiveSync.set(this, o.getBoolean("on")); MemotackApp.refresh(this) }
             "add_widget" -> HomeWidget.add(this)
-            // The one page this app ever opens: Cloudflare's own form, filled in with the two permissions the server needs.
-            "open_cloudflare" -> runOnUiThread { runCatching { startActivity(Intent(Intent.ACTION_VIEW, CLOUDFLARE.toUri())) }.onFailure { Toast.makeText(this, "No browser was found", Toast.LENGTH_SHORT).show() } }
+            // The only pages this app ever opens: Cloudflare's own form, filled in with the two permissions the server needs, and the maker's portfolio.
+            "open_cloudflare" -> browse(CLOUDFLARE)
+            "open_portfolio" -> browse(PORTFOLIO)
             "log" -> r.put("lines", JSONArray(Log.read().take(300)))
             "backup_setup" -> (ask(folder, null) as? Uri)?.let { Backup.setUp(this, o.getString("password"), it); Backup.toFolder(this); r.put("saved", true) }
             "backup_now" -> { Backup.toFolder(this); r.put("saved", true) }
@@ -298,6 +303,7 @@ class MainActivity : ComponentActivity() {
     }
 
     companion object {
+        private const val PORTFOLIO = "https://ruchira-edirisinghe.github.io/"
         private const val CLOUDFLARE = "https://dash.cloudflare.com/profile/api-tokens?permissionGroupKeys=%5B%7B%22key%22%3A%22workers_scripts%22%2C%22type%22%3A%22edit%22%7D%2C%7B%22key%22%3A%22account_settings%22%2C%22type%22%3A%22read%22%7D%5D&accountId=%2A&zoneId=all&name=Memotack"
         private const val HOST = "appassets.androidplatform.net"
         private var current = WeakReference<MainActivity>(null)

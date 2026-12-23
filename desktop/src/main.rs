@@ -22,6 +22,7 @@ use tauri_plugin_global_shortcut::{GlobalShortcutExt, ShortcutState};
 use tauri_plugin_notification::NotificationExt;
 
 /// Cloudflare's own form, filled in with the two permissions the server needs.
+const PORTFOLIO: &str = "https://ruchira-edirisinghe.github.io/";
 const CLOUDFLARE: &str = "https://dash.cloudflare.com/profile/api-tokens?permissionGroupKeys=%5B%7B%22key%22%3A%22workers_scripts%22%2C%22type%22%3A%22edit%22%7D%2C%7B%22key%22%3A%22account_settings%22%2C%22type%22%3A%22read%22%7D%5D&accountId=%2A&zoneId=all&name=Memotack";
 
 struct App {
@@ -127,9 +128,10 @@ fn native(app: &AppHandle, a: &App, what: &str, v: &Value) -> Result<Value> {
             let l = app.autolaunch();
             if v["on"] == true { l.enable()? } else { l.disable()? }
         }
-        // Opens the user's browser at this one fixed page.
-        "open_cloudflare" => {
-            std::process::Command::new("rundll32").args(["url.dll,FileProtocolHandler", CLOUDFLARE]).spawn()?;
+        // Opens the user's browser, only ever at one of these two fixed pages.
+        "open_cloudflare" | "open_portfolio" => {
+            let page = if what == "open_portfolio" { PORTFOLIO } else { CLOUDFLARE };
+            std::process::Command::new("rundll32").args(["url.dll,FileProtocolHandler", page]).spawn()?;
         }
         "open_main" => open_main(app)?,
         "backup_setup" => {
