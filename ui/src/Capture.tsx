@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Square } from "lucide-react";
+import { Clock, Square } from "lucide-react";
 import { append, call, saveFile, shrink, type State } from "./bridge";
 import { Media, Sheet } from "./Pop";
 import { when } from "./useApp";
@@ -74,7 +74,7 @@ export function Capture({ s, close, say, start }: { s: State; close: () => void;
   const video = s.settings.feature_video !== false;
   if (voice) return <Sheet title="Voice note" close={close}><Recorder finish={end} /></Sheet>;
   return (
-    <Sheet title="What is it?" close={close}>
+    <Sheet title="New task" close={close}>
       <form onSubmit={async (e) => {
         e.preventDefault();
         if (!text.trim()) return;
@@ -84,10 +84,11 @@ export function Capture({ s, close, say, start }: { s: State; close: () => void;
       }}>
         <textarea id="new-task" autoFocus rows={2} value={text} onChange={(e) => setText(e.target.value)} placeholder="Call the bank tomorrow 4pm" aria-label="Task"
           onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); e.currentTarget.form!.requestSubmit(); } }} />
-        {r.due && <p className="got">{r.title}, <b>{when(r.due)}</b></p>}
-        <div className="chips">{s.spaces.map((x) => <button type="button" key={x.id} className={"chip c-" + x.colour} aria-pressed={space === x.id} onClick={() => setSpace(space === x.id ? undefined : x.id)}>{x.name}</button>)}</div>
-        <button className="big" disabled={!text.trim()}>Save</button>
+        {r.due ? <p className="got"><Clock />Reminds you <b>{when(r.due)}</b></p> : <p className="got">Add a time in your own words, like “at 4” or “friday 10am”.</p>}
+        <div className="chips">{s.spaces.map((x) => <button type="button" key={x.id} className={"chip c-" + x.colour} aria-pressed={space === x.id} onClick={() => setSpace(space === x.id ? undefined : x.id)}><i className="dot" />{x.name}</button>)}</div>
+        <button className="big" disabled={!text.trim()}>{r.due || space || !text.trim() ? "Save" : "Save to inbox"}</button>
       </form>
+      <div className="or"><span>or capture it</span></div>
       <div className="cap" aria-busy={busy}>
         <button onClick={() => setVoice(true)}><img src="./art/mic.webp" alt="" />Voice</button>
         <Media kind="photo" busy={busy} add={add}><img src="./art/camera.webp" alt="" />{busy ? "Saving" : "Photo"}</Media>

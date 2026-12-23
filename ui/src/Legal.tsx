@@ -38,7 +38,7 @@ export function LegalSheet({ name, close }: { name: DocName; close: () => void }
 
 export function About() {
   const [open, setOpen] = useState<DocName>();
-  return <section><h2>About</h2>
+  return <section>
     <div className="maker"><img src="./art/logo.webp" alt="" /><p><small>Made by</small><b>Ruchira Edirisinghe</b><span>The idea, the design and the app are my own work.</span></p>
       <button id="portfolio" type="button" onClick={() => call("native.open_portfolio")}>See my portfolio<ExternalLink aria-label="opens in your browser" /></button></div>
     <div className="row"><span>Memotack {version}<small>github.com/ruchira-edirisinghe/memotack</small></span></div>

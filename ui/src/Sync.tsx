@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Copy, ExternalLink } from "lucide-react";
+import { ChevronRight, Copy, ExternalLink } from "lucide-react";
 import { call, type State } from "./bridge";
 import { Choice, Confirm, Sheet, type Option } from "./Pop";
 import { when } from "./useApp";
@@ -24,10 +24,10 @@ export function Sync({ s, say }: { s: State; say: (m: string) => void }) {
   const [gone, setGone] = useState<{ id: string; name: string }>();
   const w = way(s);
   const server = w === "both" || w === "server";
-  return <section><h2>Sync</h2>
+  return <section>
     <Choice id="set-way" label="How to sync" value={w} options={WAYS} pick={(v) => { setWay(v); if ((v === "both" || v === "server") && !s.server.url) setOpen("server"); }} />
-    {s.server.url ? <button className="row" onClick={() => setOpen("server")}><span>My server<small className={s.server.status === "error" ? "no" : ""}>{said(s)}</small></span></button>
-      : <button className="row" onClick={() => setOpen("server")}><span>Set up my own free server<small>To sync when you are not on the same Wi-Fi</small></span></button>}
+    {s.server.url ? <button className="row" onClick={() => setOpen("server")}><span>My server<small className={s.server.status === "error" ? "no" : ""}>{said(s)}</small></span><ChevronRight /></button>
+      : <button className="row" onClick={() => setOpen("server")}><span>Set up my own free server<small>To sync when you are not on the same Wi-Fi</small></span><ChevronRight /></button>}
     {s.peers.map((p) => <div className="row" key={p.id}><span>{p.name}<small>{p.connected ? "Connected on Wi-Fi" : server ? "Through my server" : p.last_synced ? "Last synced " + when(p.last_synced) : "Not synced yet"}</small></span><button className="chip" onClick={() => setGone(p)}>Remove</button></div>)}
     {w !== "none" && <div className="two"><button className="big" onClick={() => setOpen("show")}>Add a device</button><button onClick={() => setOpen("type")}>Type a code</button></div>}
     {open === "show" && <ShowCode s={s} close={() => setOpen(undefined)} />}
