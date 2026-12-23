@@ -1,0 +1,6 @@
+The first version on Google Play.
+
+• Catch tasks by text, voice, photo or video
+• Your current task stays in your notifications and on your home screen
+• Reminders that repeat until you answer
+• Sync with your PC using a short code, no account

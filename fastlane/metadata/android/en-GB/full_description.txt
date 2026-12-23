@@ -1,0 +1,42 @@
+Someone tells you something. Two minutes later it is gone. Memotack is for that moment.
+
+Catch it in a few seconds by typing, talking, or taking a photo or video. Then your current task stays in view, in your notifications and on your home screen, until it is done.
+
+CATCH IT FAST
+• Type "call the bank tomorrow 4pm" and the reminder is set
+• Record a voice note, or add a photo or a video
+• Share text, pictures, videos and audio to Memotack from other apps
+• Add something straight from the notification, without opening the app
+
+KEEP IN VIEW
+• Your current task is pinned in your notifications, with what comes next
+• Choose when it shows: only while something is waiting, always, or never
+• The home screen widget shows the task and has a button for text, voice, photo and video
+
+REMINDERS THAT INSIST
+• Once, for the small things
+• Every 10 minutes until you answer, up to an hour
+• Like an alarm, with sound and a full screen page
+• Snooze it, or repeat it every day, week or month
+
+STAY ON TOP OF IT
+• Break a task into small steps
+• Note who asked for it, and what you are waiting on
+• Keep personal, office and other things apart
+• An inbox for quick notes you will sort later
+
+PHONE AND PC TOGETHER
+• A free Windows app with its own desktop widget, on GitHub
+• Pair devices with a short code. On the same Wi-Fi they talk to each other directly
+• Away from home? Set up your own free server on Cloudflare from inside the app. This is optional
+• Changes made offline are merged later
+
+YOURS TO SHAPE
+• Light and dark mode, colours and text size
+• Your name and picture
+• Switch off the features you do not use
+
+PRIVATE BY DESIGN
+No account, no ads, no analytics and no tracking. Your tasks stay on your devices. If you use your own server, everything is encrypted on your device before it is sent. Back up to a file that only your password opens. The code is open source.
+
+Made by Ruchira Edirisinghe.
