@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Memotack</title>
+<script src="./theme.js"></script>
+<link rel="stylesheet" href="./preload.css">
+<link rel="icon" href="./art/logo.webp">
+</head>
+<body>
+<div id="root"></div>
+<!-- In the page itself, so it shows before any script has loaded. -->
+<div id="preload" role="status" aria-label="Memotack is opening">
+  <div class="pl-stage"><i></i><i></i><i></i><img src="./art/logo.webp" alt=""></div>
+  <b>Memotack</b>
+</div>
+<script type="module" src="./src/main.tsx"></script>
+</body>
+</html>

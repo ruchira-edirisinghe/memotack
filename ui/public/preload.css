@@ -1,0 +1,19 @@
+#preload{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;background:#F4F3F7;color:#1A1A1D;transition:opacity .28s ease-out}
+#preload.out{opacity:0;pointer-events:none}
+#preload b{font:700 30px/1 "Figtree Variable","Segoe UI",sans-serif;letter-spacing:-.03em;animation:pl-word .5s .62s cubic-bezier(.2,.8,.2,1) both}
+.pl-stage{position:relative;width:170px;height:170px;perspective:700px;transform-style:preserve-3d}
+.pl-stage i{position:absolute;left:20px;top:46px;width:130px;height:112px;border-radius:28px;background:#C084FC;box-shadow:inset 0 3px 5px #ffffff73,inset 0 -7px 12px #0003,0 16px 26px #1a1a1d2e;animation:pl-card .55s cubic-bezier(.2,.9,.3,1.15) both,pl-hit .3s .56s ease-out}
+.pl-stage i:nth-child(1){background:#1A1A1D;--r:-13deg}
+.pl-stage i:nth-child(2){background:#2F8F6B;--r:-5deg;animation-delay:.07s,.56s}
+.pl-stage i:nth-child(3){--r:4deg;animation-delay:.14s,.56s}
+.pl-stage img{position:absolute;width:112px;left:34px;top:-22px;filter:drop-shadow(0 14px 12px #1a1a1d47);transform-origin:80% 100%;animation:pl-tack .4s .28s cubic-bezier(.5,0,.9,.6) both,pl-wob .5s .68s ease-out,pl-wait 1.6s 1.8s ease-in-out infinite}
+@keyframes pl-card{from{opacity:0;transform:translateY(60px) rotateX(55deg) rotate(0)}to{opacity:1;transform:rotate(var(--r))}}
+@keyframes pl-hit{40%{translate:0 7px;scale:1.02 .96}}
+@keyframes pl-tack{from{opacity:0;transform:translateY(-190px) rotate(-26deg) scale(1.25)}30%{opacity:1}to{transform:none}}
+@keyframes pl-wob{25%{transform:rotate(7deg)}55%{transform:rotate(-4deg)}80%{transform:rotate(2deg)}}
+@keyframes pl-wait{50%{transform:translateY(-7px)}}
+@keyframes pl-word{from{opacity:0;transform:translateY(14px)}}
+.widget #preload{background:transparent!important;gap:14px}.widget #preload b{font-size:20px;color:inherit}.widget .pl-stage{zoom:.62}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #preload{background:#131316;color:#F3F1F8}:root:not([data-theme=light]) .pl-stage i:nth-child(1){background:#3A3A42}}
+:root[data-theme=dark] #preload{background:#131316;color:#F3F1F8}:root[data-theme=dark] .pl-stage i:nth-child(1){background:#3A3A42}
+@media(prefers-reduced-motion:reduce){#preload *{animation:none!important}.pl-stage i{transform:rotate(var(--r))}}
