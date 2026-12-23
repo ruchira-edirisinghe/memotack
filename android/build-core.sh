@@ -8,6 +8,8 @@ export CC_aarch64_linux_android="$NDK/aarch64-linux-android26-clang.cmd" CC_x86_
 export CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER="$CC_aarch64_linux_android" CARGO_TARGET_X86_64_LINUX_ANDROID_LINKER="$CC_x86_64_linux_android"
 # Google Play requires 16 KB pages.
 export RUSTFLAGS="-C link-arg=-Wl,-z,max-page-size=16384"
+# Keep the names here. Gradle strips them from the app and puts them in the bundle for crash reports.
+export CARGO_PROFILE_RELEASE_STRIP=none
 build() {
   cargo build -j 3 --release -p memotack-core --target "$1"
   mkdir -p "android/app/src/main/jniLibs/$2"
