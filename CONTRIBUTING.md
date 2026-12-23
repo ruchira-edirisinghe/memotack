@@ -20,3 +20,7 @@ Memotack is my own idea and my own app. The code is open so that everyone can us
 ## Found a security problem?
 
 Please do not open an issue. Follow [SECURITY.md](SECURITY.md) to report it privately.
+
+## Making your own version
+
+You may, the licence allows it. Please read [the name and the logo](NAME-AND-LOGO.md) first.
