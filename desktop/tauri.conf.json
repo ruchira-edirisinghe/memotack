@@ -1,0 +1,16 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Memotack",
+  "version": "0.1.0",
+  "identifier": "app.memotack.desktop",
+  "build": { "frontendDist": "../ui/dist" },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [],
+    "security": { "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: http://memofile.localhost; media-src 'self' blob: http://memofile.localhost; connect-src ipc: http://ipc.localhost" }
+  },
+  "bundle": {
+    "active": true, "targets": ["nsis"], "icon": ["icons/icon.ico", "icons/icon.png"],
+    "shortDescription": "Tasks that stay in view", "windows": { "nsis": { "installMode": "currentUser" } }
+  }
+}
