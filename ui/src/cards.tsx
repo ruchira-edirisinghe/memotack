@@ -43,30 +43,40 @@ export function acts(s: State, say: Say) {
 }
 export type Acts = ReturnType<typeof acts>;
 
-/** Puts tasks in order of time, in groups with a heading: late first, then the soonest. */
-export function arrange(tasks: Task[]): [string, Task[]][] {
+export const sorts = (s: State): Option[] => [
+  ["time", "Time", "Late first, then the soonest. No time comes last."], ["new", "Newest first", "What you added last is on top."],
+  ["strong", "Loudest reminder", "Alarms first, then repeating reminders."], ["space", "Space", s.spaces.map((x) => x.name).join(", ")], ["name", "Name", "A to Z"],
+];
+/** Puts tasks in the chosen order, in groups with a heading where that helps. */
+export function arrange(tasks: Task[], by: string, s: State): [string, Task[]][] {
   const list = [...tasks], done = list.every((t) => t.status === "done");
-  list.sort((a, b) => done ? (b.done_at ?? 0) - (a.done_at ?? 0) : (a.due ?? Infinity) - (b.due ?? Infinity) || a.created - b.created);
-  const group = (t: Task) => (done ? (t.done_at ? dayName(t.done_at) : "Done") : late(t) ? "Late" : t.due ? dayName(t.due) : "Any time");
+  const soon = (a: Task, b: Task) => done ? (b.done_at ?? 0) - (a.done_at ?? 0) : (a.due ?? Infinity) - (b.due ?? Infinity) || a.created - b.created;
+  const fixed = (order: (t: Task) => number) => (a: Task, b: Task) => order(a) - order(b) || soon(a, b) || 0;
+  if (by === "new") return [["", list.sort((a, b) => b.created - a.created)]];
+  if (by === "name") return [["", list.sort((a, b) => name(a, s).localeCompare(name(b, s), undefined, { numeric: true, sensitivity: "base" }))]];
+  if (by === "strong") return [["", list.sort(fixed((t) => (t.due ? ["alarm", "persistent", "gentle"].indexOf(t.strength ?? s.settings.strength ?? "persistent") : 9)))]];
+  const group = by === "space" ? (t: Task) => s.spaces.find((x) => x.id === t.space)?.name ?? "No space yet"
+    : (t: Task) => (done ? (t.done_at ? dayName(t.done_at) : "Done") : late(t) ? "Late" : t.due ? dayName(t.due) : "Any time");
+  const place = (t: Task) => { const i = s.spaces.findIndex((x) => x.id === t.space); return i < 0 ? 99 : i; };
   const out = new Map<string, Task[]>();
-  for (const t of list) { const g = group(t); out.set(g, [...(out.get(g) ?? []), t]); }
+  for (const t of list.sort(by === "space" ? fixed(place) : soon)) { const g = group(t); out.set(g, [...(out.get(g) ?? []), t]); }
   return [...out];
 }
 
 /** One task as a card: tick it off on the left, open it anywhere else. */
-export function Card({ t, s, open, act, day }: { t: Task; s: State; open: (id: string) => void; act: Acts; day?: Date }) {
+export function Card({ t, s, open, act, day, bare }: { t: Task; s: State; open: (id: string) => void; act: Acts; day?: Date; bare?: boolean }) {
   const files = s.files.filter((f) => f.task === t.id).length, steps = t.steps?.length ?? 0, done = t.status === "done";
   const space = s.spaces.find((x) => x.id === t.space);
   return <li className={`card-t c-${tintOf(t, s)}${done ? " did" : ""}`}>
     <button className={"tick" + (done ? " on" : "")} aria-label={(done ? "Open again: " : "Finish ") + name(t, s)} onClick={() => (done ? act.reopen(t) : act.finish(t))}><Check /></button>
     <button className="body" onClick={() => open(t.id)}><b>{name(t, s)}</b>
       <span className="meta">{late(t) && <em>Late</em>}<span>{t.status === "waiting" ? <User /> : t.strength === "alarm" && t.due && !done ? <AlarmClock aria-label="Alarm" /> : <Clock />}{whenLine(t, late(t) ? undefined : day)}</span>
-        {space && t.sorted && <span>{space.name}</span>}
+        {space && t.sorted && !bare && <span>{space.name}</span>}
         {steps > 0 && <span><ListChecks aria-label="Steps" />{t.steps!.filter((x) => x.done).length}/{steps}</span>}
         {t.repeat && !done && <span><Repeat aria-label="Repeats" /></span>}{files > 0 && <span><Paperclip aria-label="Attachments" />{files}</span>}</span></button>
   </li>;
 }
-export const Cards = ({ tasks, ...p }: { tasks: Task[]; s: State; open: (id: string) => void; act: Acts; day?: Date }) => <ul className="cards">{tasks.map((t) => <Card key={t.id} t={t} {...p} />)}</ul>;
+export const Cards = ({ tasks, ...p }: { tasks: Task[]; s: State; open: (id: string) => void; act: Acts; day?: Date; bare?: boolean }) => <ul className="cards">{tasks.map((t) => <Card key={t.id} t={t} {...p} />)}</ul>;
 
 /** The short message at the bottom. It sits above every pop-up, and stays longer when it can be undone. */
 export function Toast({ msg, clear }: { msg: { text: string; undo?: () => unknown } | null; clear: () => void }) {
