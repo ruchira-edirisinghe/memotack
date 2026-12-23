@@ -46,7 +46,7 @@ A Google Play version is on its way. Memotack is free, with no account to create
 | 🔔 **Reminders that insist** | Once, every 10 minutes until you answer, or like an alarm with a full screen page. |
 | 🧩 **Widgets** | Your task and one button for each kind of memo, on your home screen and your desktop. |
 | 👣 **Small steps** | Break a task down, note who asked for it, and keep personal and office things apart. |
-| 🎨 **Yours to shape** | Light and dark mode, colours, text size, your name and picture. Switch off what you do not use. |
+| 🎨 **Yours to shape** | Light and dark mode, a colour for each task, text size, your name and picture. Sort tasks the way you think. Switch off what you do not use. |
 | 💾 **Backup** | One encrypted file that only your password opens. |
 
 <p align="center">
@@ -78,7 +78,7 @@ That is all. Changes made offline are merged later. You choose how they talk:
 
 There is no shared server. Each person can run their own on Cloudflare's free plan, and the app sets it up:
 
-1. In the app, open **Settings > Set up my own free server** and tap the link to Cloudflare.
+1. In the app, open **Settings > Sync > Set up my own free server** and tap the link to Cloudflare.
 2. Create the key, with the permissions already filled in, and copy it.
 3. Paste it in the app. The app creates the server, uses the key once and does not save it.
 
@@ -132,6 +132,7 @@ Run the tests:
 
 ```sh
 cargo test -p memotack-core                             # data, sync, pairing, backup
+node tests/ui.mjs                                       # the screens, in a browser, after building ui/
 cd relay && npm install && cd .. && sh tests/relay.sh   # the server, in Cloudflare's local runtime
 ```
 
