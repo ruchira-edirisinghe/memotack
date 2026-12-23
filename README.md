@@ -137,6 +137,10 @@ cd relay && npm install && cd .. && sh tests/relay.sh   # the server, in Cloudfl
 
 After changing a dependency, run `py tools/notices.py` to refresh the list of open source parts.
 
+## Helping
+
+Ideas and fixes are welcome. Read [how a change gets in](CONTRIBUTING.md) first: I approve every change myself.
+
 ## Licence
 
 [MIT](LICENSE). Memotack is built with [open source parts](THIRD-PARTY-NOTICES.txt), listed in the app too under **Settings > About**.
