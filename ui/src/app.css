@@ -11,7 +11,7 @@ html{background:var(--bg);color:var(--fg);font-family:"Figtree Variable","Segoe 
 body{margin:0;font-size:1rem;line-height:1.4;overflow-x:hidden}
 h1,h2,h3,p{margin:0}h1,h2{letter-spacing:-.025em;line-height:1.15}
 button,input,select,textarea{font:inherit;color:inherit}
-button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit;transition:scale .14s ease-out}
+button{background:none;border:0;padding:0;cursor:pointer;user-select:none;-webkit-user-select:none;text-align:inherit;transition:scale .14s ease-out}
 button:active,label:active{scale:.97}button:disabled{opacity:.45;cursor:default}
 :focus-visible{outline:3px solid var(--link);outline-offset:2px}
 svg{width:1.25em;height:1.25em;flex:none}small{color:var(--mute);font-size:.82rem}
