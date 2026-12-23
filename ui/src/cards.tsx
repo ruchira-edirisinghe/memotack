@@ -1,7 +1,7 @@
-import { useEffect, useRef } from "react";
-import { AlarmClock, Check, Clock, ListChecks, Paperclip, Repeat, User } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { AlarmClock, ArrowDownUp, Check, Clock, ListChecks, Paperclip, Repeat, User } from "lucide-react";
 import { call, type Space, type State, type Task } from "./bridge";
-import type { Option } from "./Pop";
+import { Options, Sheet, type Option } from "./Pop";
 import { dayName, sameDay, time, when } from "./useApp";
 
 export type Say = (text: string, undo?: () => unknown) => void;
@@ -50,6 +50,13 @@ export const sorts = (s: State): Option[] => [
   ["time", "Time", "Late first, then the soonest. No time comes last."], ["new", "Newest first", "What you added last is on top."],
   ["strong", "Loudest reminder", "Alarms first, then repeating reminders."], ["space", "Space", s.spaces.map((x) => x.name).join(", ")], ["name", "Name", "A to Z"],
 ];
+/** The button at the top that shows the order, and the pop-up to change it. The choice is remembered as a setting. */
+export function Sorter({ k, value, options, title }: { k: string; value: string; options: Option[]; title: string }) {
+  const [open, setOpen] = useState(false), now = (options.find((o) => o[0] === value) ?? options[0])[1];
+  return <><button id="sort" className="pick" aria-haspopup="dialog" aria-label={"Sort by: " + now} onClick={() => setOpen(true)}><ArrowDownUp />{now}</button>
+    {open && <Sheet title={title} close={() => setOpen(false)}><Options value={value} options={options} pick={(v) => { call("setting", { id: k, value: v }); setOpen(false); }} /></Sheet>}</>;
+}
+
 /** Puts tasks in the chosen order, in groups with a heading where that helps. */
 export function arrange(tasks: Task[], by: string, s: State): [string, Task[]][] {
   const list = [...tasks], done = list.every((t) => t.status === "done");

@@ -60,6 +60,8 @@ const T = {
   },
   async inbox() {
     const p = await fresh(); await tab(p, "Inbox"); const count = async () => (await p.$$("article")).length; const n = await count();
+    const notes = () => p.$$eval("article b", (x) => x.map((e) => e.textContent)); const first = await notes();
+    for (const by of ["Oldest first", "Name", "Type"]) { await p.click("#sort"); await p.click(`dialog [role=radio]:has-text("${by}")`); await w(p); const t = await notes(); ok(`Inbox by ${by}`, t.length === n && (by === "Type" ? t[0] === "Voice note" : by === "Name" ? t.join() === [...t].sort((x, y) => x.localeCompare(y)).join() : t.join() === [...first].reverse().join()), t.join()); }
     await p.click(".chips .chip"); await w(p); ok("Filing takes it out of the inbox", (await count()) === n - 1);
     await p.click(".toast button"); await w(p); ok("Undo of filing", (await count()) === n);
     await p.click(".who .ib"); await w(p); ok("The bin button works", (await count()) === n - 1); await p.click(".toast button"); await w(p); ok("Undo of the bin", (await count()) === n); await p.close();
