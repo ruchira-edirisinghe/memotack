@@ -145,6 +145,8 @@ Ideas and fixes are welcome. Read [how a change gets in](CONTRIBUTING.md) first:
 
 [MIT](LICENSE). Memotack is built with [open source parts](THIRD-PARTY-NOTICES.txt), listed in the app too under **Settings > About**.
 
+The code is free for everyone. The name Memotack, the icon and the logo are not: a changed version needs [its own name and logo](NAME-AND-LOGO.md).
+
 <p align="center"><br>
   <img src="art/icon-rounded.png" width="72" alt=""><br>
   <b>Made by <a href="https://github.com/ruchira-edirisinghe">Ruchira Edirisinghe</a></b><br>
