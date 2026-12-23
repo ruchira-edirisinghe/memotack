@@ -17,6 +17,8 @@
     <application
         android:name=".MemotackApp"
         android:allowBackup="false"
+        android:dataExtractionRules="@xml/keep_here"
+        android:fullBackupContent="false"
         android:icon="@mipmap/ic_launcher"
         android:label="Memotack"
         android:supportsRtl="true"
