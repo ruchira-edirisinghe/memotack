@@ -20,6 +20,7 @@ import android.provider.MediaStore
 import android.provider.Settings
 import android.webkit.JavascriptInterface
 import android.webkit.PermissionRequest
+import android.webkit.RenderProcessGoneDetail
 import android.webkit.ValueCallback
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
@@ -116,6 +117,9 @@ class MainActivity : ComponentActivity() {
                     if (r.url.host == HOST && r.url.path.orEmpty().startsWith("/file/")) file(r) else assets.shouldInterceptRequest(r.url)
 
                 override fun shouldOverrideUrlLoading(v: WebView, r: WebResourceRequest) = r.url.host != HOST
+
+                // Android can stop the page to free memory. Without this the whole app would close with it.
+                override fun onRenderProcessGone(v: WebView, d: RenderProcessGoneDetail): Boolean { recreate(); return true }
             }
             webChromeClient = object : WebChromeClient() {
                 override fun onPermissionRequest(r: PermissionRequest) {
