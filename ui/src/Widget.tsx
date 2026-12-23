@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Camera, Check, Clock, Maximize2, Mic, Minus, Pin, Plus, Video } from "lucide-react";
 import { call, type Task } from "./bridge";
-import { late, name, tintOf } from "./cards";
+import { late, name, tintOf, unfinish } from "./cards";
 import { Recorder, useAttach } from "./Capture";
 import { Media } from "./Pop";
 import { useApp, when } from "./useApp";
@@ -16,7 +16,7 @@ export function Widget() {
   const tell = (e?: string, undo?: () => unknown) => { const m = { text: e ?? "Saved to your inbox", undo }; setSaid(m); setTimeout(() => setSaid((x) => (x === m ? undefined : x)), undo ? 7000 : 4000); };
   const { busy, add } = useAttach(tell);
   if (!s) return null;
-  const finish = (t: Task) => call("done", { id: t.id }).then(() => tell("Done: " + name(t, s), () => call("undone", { id: t.id })), (e) => tell(e.message));
+  const finish = (t: Task) => call("done", { id: t.id }).then(() => tell("Done: " + name(t, s), () => unfinish(t)), (e) => tell(e.message));
   const open = s.tasks.filter((t) => t.status === "open");
   const [now, ...rest] = open;
   const inbox = open.filter((t) => !t.sorted).length;
