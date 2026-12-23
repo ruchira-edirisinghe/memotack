@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Camera, ChevronLeft } from "lucide-react";
 import { call, shrink, type Host, type State } from "./bridge";
+import { LegalSheet } from "./Legal";
 import { Choice, Options, type Option } from "./Pop";
 import { Server, setWay, ShowCode, TypeCode, way, WAYS } from "./Sync";
 
@@ -29,7 +30,7 @@ export function Start({ s, host, refresh, say }: { s: State; host: Host; refresh
   const pages = ["hello", "you", "look", "spaces", "remind", "view", "sync", "ready"] as const;
   const [i, setI] = useState(0);
   const [name, setName] = useState(s.profile?.name ?? "");
-  const [open, setOpen] = useState<"type" | "show" | "server">();
+  const [open, setOpen] = useState<"type" | "show" | "server" | "privacy" | "security">();
   const page = pages[i];
   const g = (k: string, d: any) => s.settings[k] ?? d;
   const set = (id: string) => (value: any) => { call("setting", { id, value }).catch((e) => say(e.message)); };
@@ -44,7 +45,7 @@ export function Start({ s, host, refresh, say }: { s: State; host: Host; refresh
   const wants = w === "both" || w === "server";
   return <main className="setup" key={page}>
     {i > 0 && <header><button className="ib" aria-label="Back" onClick={() => setI(i - 1)}><ChevronLeft /></button><progress aria-label={`Step ${i} of ${pages.length - 1}`} max={pages.length - 1} value={i} />{page !== "ready" && <button className="chip" onClick={() => setI(pages.length - 1)}>Skip</button>}</header>}
-    {page === "hello" && <><img src="./art/logo.webp" alt="" /><h1>Things get told to you. Memotack holds on to them.</h1><p>Set it up your way in about a minute. You can change everything later.</p></>}
+    {page === "hello" && <><img src="./art/logo.webp" alt="" /><h1>Things get told to you. Memotack holds on to them.</h1><p>Set it up your way in about a minute. You can change everything later.</p><div className="lnks"><button onClick={() => setOpen("privacy")}>Privacy</button><button onClick={() => setOpen("security")}>Security</button></div></>}
     {page === "you" && <><h1>What should we call you?</h1>
       <label className="pic">{s.profile?.picture ? <img src={s.profile.picture} alt="Your picture" /> : <Camera />}<input id="s-pic" type="file" accept="image/*" aria-label="Choose a picture" onChange={async (e) => { const p = await picture(e.target.files?.[0]).catch(() => { say("This picture could not be read."); return undefined; }); if (p) me({ picture: p }); }} /></label>
       <form id="s-form" onSubmit={(e) => { e.preventDefault(); next(); }}><input id="s-name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Your name (optional)" aria-label="Your name" autoComplete="given-name" /></form><p className="hint">There is no account. This stays on your devices.</p></>}
@@ -66,6 +67,7 @@ export function Start({ s, host, refresh, say }: { s: State; host: Host; refresh
     <footer>{page === "hello" && <button className="row" onClick={() => setOpen("type")}>I already use Memotack on another device</button>}<button className="big" form={page === "you" ? "s-form" : undefined} onClick={page === "you" ? undefined : next}>{page === "hello" ? "Set up Memotack" : page === "ready" ? "Start" : "Continue"}</button></footer>
     {open === "type" && <TypeCode s={s} close={() => { setOpen(undefined); }} say={(m) => { say(m); if (page === "hello") setI(pages.indexOf("view")); }} />}
     {open === "show" && <ShowCode s={s} close={() => setOpen(undefined)} />}
+    {(open === "privacy" || open === "security") && <LegalSheet name={open} close={() => setOpen(undefined)} />}
     {open === "server" && <Server s={s} close={() => { setOpen(undefined); }} say={say} />}
   </main>;
 }
