@@ -20,10 +20,14 @@ REMINDERS THAT INSIST
 • Snooze it, or repeat it every day, week or month
 
 STAY ON TOP OF IT
+• Every task has its own colour, dark enough to read with ease
+• Sort by time, newest, loudest reminder, space or name
+• See one day or all days. Late tasks are marked
+• Tick a task off in the list, and undo a wrong tap
 • Break a task into small steps
 • Note who asked for it, and what you are waiting on
 • Keep personal, office and other things apart
-• An inbox for quick notes you will sort later
+• An inbox for quick notes: play, file or delete them in one place
 
 PHONE AND PC TOGETHER
 • A free Windows app with its own desktop widget, on GitHub
@@ -32,7 +36,7 @@ PHONE AND PC TOGETHER
 • Changes made offline are merged later
 
 YOURS TO SHAPE
-• Light and dark mode, colours and text size
+• Light and dark mode, a main colour, a colour for each task, and text size
 • Your name and picture
 • Switch off the features you do not use
 
