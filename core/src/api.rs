@@ -44,6 +44,10 @@ pub fn call(core: &Arc<Core>, v: &Value) -> Result<Value> {
             core.done(s("id")?)?;
             json!({})
         }
+        "undone" => {
+            core.undone(s("id")?, v["status"].as_str().unwrap_or("open"))?;
+            json!({})
+        }
         "snooze" => {
             core.snooze(s("id")?, v["minutes"].as_i64().unwrap_or(10))?;
             json!({})

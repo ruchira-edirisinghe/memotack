@@ -269,3 +269,43 @@ fn repeats_make_one_next_turn_on_both_devices() {
     let due = open[0]["due"].as_i64().unwrap();
     assert!(due > now && due <= now + day + 3_600_000);
 }
+
+#[test]
+fn undoing_a_repeating_task_leaves_one_open_turn() {
+    let pc = dev("PC");
+    let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_millis() as i64;
+    let mut f = task("pills", Some(now - 1000));
+    f.insert("repeat".into(), json!("daily"));
+    let id = pc.add(f).unwrap();
+    let open = || pc.tasks().unwrap().into_iter().filter(|t| t["status"] == "open").map(|t| t["id"].as_str().unwrap().to_string()).collect::<Vec<_>>();
+    pc.done(&id).unwrap();
+    assert!(open().len() == 1 && open()[0] != id, "the next turn is open");
+    pc.undone(&id, "open").unwrap();
+    assert_eq!(open(), [id.clone()], "only the first one is open again");
+    pc.done(&id).unwrap();
+    assert!(open().len() == 1 && open()[0] != id, "finishing it again brings the next turn back");
+    // A next turn that is already finished is left alone.
+    let next = open()[0].clone();
+    pc.done(&next).unwrap();
+    pc.undone(&id, "waiting").unwrap();
+    assert_eq!(pc.one("task", &next).unwrap().unwrap()["status"], "done");
+    assert_eq!(pc.one("task", &id).unwrap().unwrap()["status"], "waiting");
+}
+
+#[test]
+fn new_tasks_get_different_colours() {
+    let pc = dev("PC");
+    let colour = |id: &str| pc.one("task", id).unwrap().unwrap()["colour"].as_str().unwrap().to_string();
+    let ids: Vec<_> = (0..8).map(|i| pc.add(task(&format!("t{i}"), None)).unwrap()).collect();
+    let mut seen: Vec<_> = ids.iter().map(|i| colour(i)).collect();
+    seen.sort();
+    seen.dedup();
+    assert_eq!(seen.len(), 8, "eight tasks, eight colours");
+    // The colour of a finished task is free again, and a chosen colour is kept.
+    let free = colour(&ids[3]);
+    pc.done(&ids[3]).unwrap();
+    assert_eq!(colour(&pc.add(task("new", None)).unwrap()), free);
+    let mut f = task("mine", None);
+    f.insert("colour".into(), json!("rose"));
+    assert_eq!(colour(&pc.add(f).unwrap()), "rose");
+}
