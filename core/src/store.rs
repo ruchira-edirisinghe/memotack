@@ -46,6 +46,9 @@ pub struct Core {
     pub(crate) relay: crate::relay::Relay,
 }
 
+/// Card colours, ordered so that neighbours are easy to tell apart. The screens draw them.
+pub const COLOURS: [&str; 8] = ["lilac", "teal", "coral", "blue", "rose", "green", "amber", "black"];
+
 pub(crate) fn now_ms() -> i64 {
     SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_millis() as i64).unwrap_or(0)
 }
@@ -137,8 +140,18 @@ impl Core {
         for (k, v) in [("title", json!("")), ("status", json!("open")), ("created", json!(now_ms()))] {
             fields.entry(k).or_insert(v);
         }
+        if fields.get("colour").and_then(Value::as_str).is_none() {
+            fields.insert("colour".into(), json!(self.free_colour()?));
+        }
         self.set("task", &id, fields)?;
         Ok(id)
+    }
+
+    /// The card colour used least by the open tasks, so tasks next to each other look different.
+    fn free_colour(&self) -> Result<&'static str> {
+        let open: Vec<_> = self.tasks()?.into_iter().filter(|t| t.get("status") != Some(&json!("done"))).collect();
+        let used = |c: &str| open.iter().filter(|t| t.get("colour").and_then(Value::as_str) == Some(c)).count();
+        Ok(COLOURS.into_iter().min_by_key(|c| used(c)).unwrap_or(COLOURS[0]))
     }
 
     pub fn set(&self, kind: &str, id: &str, fields: Map<String, Value>) -> Result<()> {
@@ -217,11 +230,26 @@ impl Core {
                 }
                 n.insert("due".into(), json!(next));
                 n.insert("status".into(), json!("open"));
+                // It is back in the bin when this was finished once before and then undone.
+                n.insert("deleted".into(), Value::Null);
                 if let Some(steps) = n.get_mut("steps").and_then(Value::as_array_mut) {
                     steps.iter_mut().for_each(|s| s["done"] = json!(false));
                 }
-                let nid = crate::files::hex(&Sha256::digest(format!("{id}/{due}")))[..32].to_string();
-                edits.push(("task".into(), nid, n));
+                edits.push(("task".into(), next_id(id, due), n));
+            }
+        }
+        self.set_many(edits)
+    }
+
+    /// Takes a finished task back. The next turn that finishing it made goes away again.
+    pub fn undone(&self, id: &str, status: &str) -> Result<()> {
+        let t = self.one("task", id)?.context("no such task")?;
+        let back = json!({"status": status, "done_at": null}).as_object().unwrap().clone();
+        let mut edits = vec![("task".to_string(), id.to_string(), back)];
+        if let (Some(due), Some(_)) = (t.get("due").and_then(Value::as_i64), t.get("repeat").and_then(Value::as_str)) {
+            let nid = next_id(id, due);
+            if self.one("task", &nid)?.is_some_and(|n| n.get("status") == Some(&json!("open")) && !gone(&n)) {
+                edits.push(("task".into(), nid, Map::from_iter([("deleted".into(), json!(now_ms()))])));
             }
         }
         self.set_many(edits)
@@ -367,6 +395,11 @@ fn apply(db: &Connection, c: &Change) -> Result<bool> {
         )?;
     }
     Ok(true)
+}
+
+/// Both devices pick the same id for the next turn, so it is never made twice.
+fn next_id(id: &str, due: i64) -> String {
+    crate::files::hex(&Sha256::digest(format!("{id}/{due}")))[..32].to_string()
 }
 
 pub(crate) fn gone(m: &Map<String, Value>) -> bool {
