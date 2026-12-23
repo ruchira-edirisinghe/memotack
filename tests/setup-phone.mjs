@@ -17,7 +17,7 @@ try {
   await press("Set up Memotack"); await shot("you");
   await press("Continue"); await shot("look");
   await press("Dark"); await shot("look-dark");
-  await press("Main colour"); await shot("colour-popup"); await press("Lilac");
+  await press("Main colour"); await shot("colour-popup"); await press("Violet");
   await press("Continue"); await shot("spaces");
   await press("Continue"); await shot("remind");
   await press("Continue"); await shot("view");

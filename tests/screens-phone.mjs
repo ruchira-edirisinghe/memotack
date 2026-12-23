@@ -29,11 +29,12 @@ try {
   await press("Tasks"); await shot("tasks");
   await press("Inbox"); await shot("inbox");
   await press("Settings"); await shot("settings");
-  for (const y of [700, 1400, 2100]) { await js(`scrollTo(0,${y})`); await sleep(250); await shot("settings-" + y); }
+  for (const page of ["Backup", "Look", "Spaces", "Reminders", "Features", "About"]) { await press(page); await shot(page.toLowerCase()); await back(); }
+  await press("Sync"); await shot("sync");
   await press("Add a device", 900); await shot("code"); await back();
-  await press("Type a code", 700); await shot("type"); await back();
+  await press("Type a code", 700); await shot("type"); await back(); await back();
   await phone("call('setting',{id:'theme',value:'dark'})"); await sleep(500);
-  await js("scrollTo(0,0)"); await press("Today").catch(() => press("Home")); await shot("home-dark");
+  await press("Home"); await shot("home-dark");
   await press("Add a task", 700); await shot("add-dark"); await back();
   await js("document.querySelector('.hit').click()"); await sleep(700); await shot("editor-dark");
   await js("document.querySelector('#t-due').click()"); await sleep(600); await shot("when-dark"); await back();
