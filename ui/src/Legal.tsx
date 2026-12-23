@@ -38,6 +38,7 @@ export function LegalSheet({ name, close }: { name: DocName; close: () => void }
 export function About() {
   const [open, setOpen] = useState<DocName>();
   return <section><h2>About</h2>
+    <div className="maker"><img src="./art/logo.webp" alt="" /><p><small>Made by</small><b>Ruchira Edirisinghe</b><span>The idea, the design and the app are my own work.</span></p></div>
     <div className="row"><span>Memotack {version}<small>github.com/ruchira-edirisinghe/memotack</small></span></div>
     {(Object.keys(DOCS) as DocName[]).map((n) => <button className="row" key={n} onClick={() => setOpen(n)}><span>{DOCS[n][0]}<small>{DOCS[n][1]}</small></span><ChevronRight /></button>)}
     {open && <LegalSheet name={open} close={() => setOpen(undefined)} />}
