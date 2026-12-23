@@ -6,6 +6,7 @@
 :root[data-theme=light]{color-scheme:light}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{background:var(--bg);color:var(--fg);font-family:"Figtree Variable","Segoe UI",sans-serif;-webkit-text-size-adjust:none}
+html,.sheet,.w ul{scrollbar-width:thin;scrollbar-color:var(--edge) transparent}html{scrollbar-gutter:stable}.widget{scrollbar-gutter:auto}
 body{margin:0;font-size:1rem;line-height:1.4;overflow-x:hidden}
 h1,h2,h3,p{margin:0}h1,h2{letter-spacing:-.025em;line-height:1.15}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -110,7 +111,7 @@ nav .fab{justify-self:center;align-content:center;width:60px;height:60px;margin:
 
 /* The widget on Windows */
 .wnow{border-radius:22px;padding:14px 16px;display:grid;gap:4px}.wnow b{font-size:1.1rem;line-height:1.2;overflow-wrap:anywhere}.wnow>span{display:flex;align-items:center;gap:8px}.wnow div{display:flex;gap:8px;margin-top:6px}.wnow button{display:flex;align-items:center;gap:5px;background:#ffffff29;border-radius:16px;padding:7px 13px;font-weight:700}.wnow button:first-child{background:#fff;color:#1A1A1D}
-.w ul{list-style:none;margin:0;padding:2px 0;flex:1;overflow-y:auto;display:grid;gap:7px;align-content:start;scrollbar-width:thin}.w li{display:flex;gap:10px;align-items:center;background:var(--c);color:#fff;border-radius:16px;padding:8px 12px 8px 10px}.w li>span{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:600;line-height:1.3}.w li small{display:block;color:#ffffffeb;font-weight:500}.w li small.no{color:#fff;font-weight:750}
+.w ul{list-style:none;margin:0;padding:2px 0;flex:1;overflow-y:auto;display:grid;gap:7px;align-content:start}.w li{display:flex;gap:10px;align-items:center;background:var(--c);color:#fff;border-radius:16px;padding:8px 12px 8px 10px}.w li>span{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:600;line-height:1.3}.w li small{display:block;color:#ffffffeb;font-weight:500}.w li small.no{color:#fff;font-weight:750}
 .still *,.still *::before,.still *::after{animation:none!important;transition:none!important}.still .tilt{transform:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.tilt{transform:none!important}}
 .pick{display:inline-flex;align-items:center;gap:8px;min-height:44px;max-width:66%;padding:8px 12px 8px 16px;border-radius:18px;background:var(--soft);font-weight:600;box-shadow:inset 0 2px 4px #0000000f}.pick svg{color:var(--mute)}.row>.pick{flex:0 1 auto;max-width:none}
