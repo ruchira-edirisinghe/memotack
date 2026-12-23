@@ -4,6 +4,7 @@ import android.app.AlarmManager
 import android.app.PendingIntent
 import android.content.Context
 import android.os.Build
+import androidx.core.content.edit
 import org.json.JSONObject
 import java.time.LocalDate
 import java.time.LocalDateTime
@@ -42,7 +43,7 @@ object Alarms {
             am(c).cancel(Pin.action(c, ActionReceiver.RING, id))
             Pin.clearReminder(c, id)
         }
-        prefs(c).edit().putString("rings", new.toString()).commit()
+        prefs(c).edit(commit = true) { putString("rings", new.toString()) }
         evening(c, s)
     }
 
@@ -58,7 +59,7 @@ object Alarms {
         if (!told && now >= at && now < at.plusHours(3)) {
             val n = s.open.count { !it.sorted }
             if (n > 0) Pin.evening(c, n, s)
-            prefs(c).edit().putString("evening", today.toString()).commit()
+            prefs(c).edit(commit = true) { putString("evening", today.toString()) }
         }
         if (now >= at) at = at.plusDays(1)
         am(c).setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli(), op)

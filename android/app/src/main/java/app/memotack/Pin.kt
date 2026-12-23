@@ -11,13 +11,13 @@ import android.content.pm.PackageManager
 import android.graphics.BitmapFactory
 import android.media.AudioAttributes
 import android.media.RingtoneManager
-import android.net.Uri
 import android.os.Build
 import android.text.format.DateUtils
 import android.view.View
 import android.widget.RemoteViews
 import androidx.core.app.NotificationCompat
 import androidx.core.app.RemoteInput
+import androidx.core.net.toUri
 import java.text.DateFormat
 import java.util.Date
 
@@ -155,7 +155,7 @@ object Pin {
     )
 
     fun action(c: Context, what: String, id: String?): PendingIntent = PendingIntent.getBroadcast(
-        c, 0, Intent(c, ActionReceiver::class.java).setAction(what).setData(Uri.parse("memotack://task/${id ?: "none"}")),
+        c, 0, Intent(c, ActionReceiver::class.java).setAction(what).setData("memotack://task/${id ?: "none"}".toUri()),
         PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
     )
 }

@@ -12,6 +12,7 @@ import android.widget.Button
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
+import androidx.core.graphics.toColorInt
 
 /** The full-screen page of an Alarm-strength reminder. Small and native, so it opens at once. */
 class AlarmActivity : Activity() {
@@ -32,9 +33,9 @@ class AlarmActivity : Activity() {
             orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER; setBackgroundColor(Look.ground(dark))
             setPadding((28 * dp).toInt(), (40 * dp).toInt(), (28 * dp).toInt(), (40 * dp).toInt())
             addView(ImageView(context).apply { setImageResource(R.drawable.ic_fg); layoutParams = LinearLayout.LayoutParams((210 * dp).toInt(), (210 * dp).toInt()) })
-            addView(TextView(context).apply { text = intent.getStringExtra("title"); textSize = 30f; gravity = Gravity.CENTER; setTextColor(if (dark) Color.WHITE else Color.parseColor("#1A1A1D")); typeface = Typeface.DEFAULT_BOLD; setPadding(0, 0, 0, (30 * dp).toInt()) })
-            addView(button("Done", Color.parseColor("#C084FC"), Color.parseColor("#1F0B36"), ActionReceiver.DONE))
-            addView(button("Snooze", Color.parseColor(if (dark) "#34303D" else "#E4E1EA"), if (dark) Color.WHITE else Color.parseColor("#1A1A1D"), ActionReceiver.SNOOZE))
+            addView(TextView(context).apply { text = intent.getStringExtra("title"); textSize = 30f; gravity = Gravity.CENTER; setTextColor(if (dark) Color.WHITE else "#1A1A1D".toColorInt()); typeface = Typeface.DEFAULT_BOLD; setPadding(0, 0, 0, (30 * dp).toInt()) })
+            addView(button("Done", "#C084FC".toColorInt(), "#1F0B36".toColorInt(), ActionReceiver.DONE))
+            addView(button("Snooze", (if (dark) "#34303D" else "#E4E1EA").toColorInt(), if (dark) Color.WHITE else "#1A1A1D".toColorInt(), ActionReceiver.SNOOZE))
         })
     }
 }

@@ -12,6 +12,7 @@ import android.os.Build
 import android.os.IBinder
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
+import androidx.core.content.edit
 import kotlin.concurrent.thread
 
 /** Makes this phone findable on Wi-Fi and keeps the server connection fresh, for as long as the app is running. */
@@ -68,7 +69,7 @@ class LiveSync : Service() {
         private var told = false
         private fun prefs(c: Context) = c.getSharedPreferences("live", Context.MODE_PRIVATE)
         fun on(c: Context) = prefs(c).getBoolean("on", true)
-        fun set(c: Context, on: Boolean) { prefs(c).edit().putBoolean("on", on).commit() }
+        fun set(c: Context, on: Boolean) { prefs(c).edit(commit = true) { putBoolean("on", on) } }
 
         /** Runs only while the pin is showing, so no extra notification ever appears. */
         fun match(c: Context, s: State) {

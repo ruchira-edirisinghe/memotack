@@ -10,7 +10,6 @@ import android.content.pm.PackageManager
 import android.content.pm.ApplicationInfo
 import android.content.res.Configuration
 import android.graphics.Color
-import android.graphics.drawable.ColorDrawable
 import android.graphics.drawable.LayerDrawable
 import android.view.Gravity
 import android.net.Uri
@@ -34,6 +33,8 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts as Ask
 import androidx.core.content.FileProvider
+import androidx.core.graphics.drawable.toDrawable
+import androidx.core.net.toUri
 import androidx.core.view.WindowCompat
 import androidx.webkit.WebViewAssetLoader
 import org.json.JSONArray
@@ -86,19 +87,19 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    override fun onSaveInstanceState(o: Bundle) {
-        super.onSaveInstanceState(o)
-        o.putString("shot", shot?.path)
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putString("shot", shot?.path)
     }
 
     @SuppressLint("SetJavaScriptEnabled")
-    override fun onCreate(b: Bundle?) {
-        super.onCreate(b)
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         go = target(intent)
-        shot = b?.getString("shot")?.let { File(it) }
+        shot = savedInstanceState?.getString("shot")?.let { File(it) }
         // Old camera files are copies; the saved ones live in the core.
-        if (b == null) File(cacheDir, "capture").deleteRecursively()
+        if (savedInstanceState == null) File(cacheDir, "capture").deleteRecursively()
         val assets = WebViewAssetLoader.Builder().addPathHandler("/", WebViewAssetLoader.AssetsPathHandler(this)).build()
         if (applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0) WebView.setWebContentsDebuggingEnabled(true)
         web = WebView(this).apply {
@@ -132,7 +133,7 @@ class MainActivity : ComponentActivity() {
         }
         setContentView(web)
         paint()
-        if (b == null) deliver()
+        if (savedInstanceState == null) deliver()
         web.loadUrl("https://$HOST/index.html?dark=${if (Look.dark(this)) 1 else 0}")
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() = web.evaluateJavascript("window.__back?.()") { if (it != "true") moveTaskToBack(true) }
@@ -145,7 +146,7 @@ class MainActivity : ComponentActivity() {
         val dark = Look.dark(this)
         // Until the page is drawn it stays see-through, so the logo behind it shows.
         if (ready) window.decorView.setBackgroundColor(Look.ground(dark))
-        else window.decorView.background = LayerDrawable(arrayOf(ColorDrawable(Look.ground(dark)), getDrawable(R.drawable.ic_fg))).apply {
+        else window.decorView.background = LayerDrawable(arrayOf(Look.ground(dark).toDrawable(), getDrawable(R.drawable.ic_fg))).apply {
             val size = (200 * resources.displayMetrics.density).toInt()
             setLayerSize(1, size, size)
             setLayerGravity(1, Gravity.CENTER)
@@ -155,14 +156,14 @@ class MainActivity : ComponentActivity() {
         web.evaluateJavascript("window.__dark?.($dark)", null)
     }
 
-    override fun onConfigurationChanged(n: Configuration) {
-        super.onConfigurationChanged(n)
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
         paint()
     }
 
-    override fun onNewIntent(i: Intent) {
-        super.onNewIntent(i)
-        go = target(i)
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        go = target(intent)
         deliver()
     }
 
@@ -252,8 +253,8 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun setting(action: String, own: Boolean = true) = runOnUiThread {
-        try { startActivity(Intent(action).apply { if (own) data = Uri.parse("package:$packageName") }) }
-        catch (e: ActivityNotFoundException) { startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName"))) }
+        try { startActivity(Intent(action).apply { if (own) data = "package:$packageName".toUri() }) }
+        catch (e: ActivityNotFoundException) { startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, "package:$packageName".toUri())) }
     }
 
     private fun native(what: String, o: JSONObject): JSONObject {
@@ -274,7 +275,7 @@ class MainActivity : ComponentActivity() {
             "live" -> { LiveSync.set(this, o.getBoolean("on")); MemotackApp.refresh(this) }
             "add_widget" -> HomeWidget.add(this)
             // The one page this app ever opens: Cloudflare's own form, filled in with the two permissions the server needs.
-            "open_cloudflare" -> runOnUiThread { runCatching { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(CLOUDFLARE))) }.onFailure { Toast.makeText(this, "No browser was found", Toast.LENGTH_SHORT).show() } }
+            "open_cloudflare" -> runOnUiThread { runCatching { startActivity(Intent(Intent.ACTION_VIEW, CLOUDFLARE.toUri())) }.onFailure { Toast.makeText(this, "No browser was found", Toast.LENGTH_SHORT).show() } }
             "log" -> r.put("lines", JSONArray(Log.read().take(300)))
             "backup_setup" -> (ask(folder, null) as? Uri)?.let { Backup.setUp(this, o.getString("password"), it); Backup.toFolder(this); r.put("saved", true) }
             "backup_now" -> { Backup.toFolder(this); r.put("saved", true) }

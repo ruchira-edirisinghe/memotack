@@ -1,5 +1,5 @@
 <!-- The pin when it is open: current task with its steps, what comes next, and a button for each kind of memo. -->
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools" tools:ignore="UseCompoundDrawables" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
     <LinearLayout android:id="@+id/p_card" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/pin_card" android:gravity="center_vertical" android:orientation="horizontal"
         android:paddingStart="16dp" android:paddingTop="11dp" android:paddingEnd="12dp" android:paddingBottom="12dp">
         <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
