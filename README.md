@@ -50,10 +50,10 @@ A Google Play version is on its way. Memotack is free, with no account to create
 | 💾 **Backup** | One encrypted file that only your password opens. |
 
 <p align="center">
+  <img src="art/readme/day.webp" width="24%" alt="Tasks in their own colours, with Undo after a wrong tap">
+  <img src="art/readme/sort.webp" width="24%" alt="Choosing how tasks are sorted">
   <img src="art/readme/widget.webp" width="24%" alt="The home screen widget in light and dark">
-  <img src="art/readme/day.webp" width="24%" alt="The day at a glance">
   <img src="art/readme/pc.webp" width="24%" alt="Phone and PC with the same tasks">
-  <img src="art/readme/dark.webp" width="24%" alt="Dark mode">
 </p>
 
 ## Phone and PC together
