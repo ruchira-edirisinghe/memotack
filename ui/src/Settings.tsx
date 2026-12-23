@@ -1,3 +1,4 @@
+import { About } from "./Legal";
 import { createContext, useContext, useEffect, useState } from "react";
 import { Camera } from "lucide-react";
 import { call, type Host, type State, type Task } from "./bridge";
@@ -54,6 +55,8 @@ export function Settings({ s, host, refresh, say }: P) {
       <section><h2>Backup</h2><div className="bk"><img src="./art/backup.webp" alt="" /><p>{host.last_backup ? "Last backup " + when(host.last_backup) : "No backup yet. If you lose every device, your tasks are gone."}{host.folder && <small>{host.folder}</small>}</p></div>
         <button className="big" onClick={() => setOpen("backup")}>{host.has_password ? "Back up now" : "Set up backup"}</button>
         <button className="row" onClick={() => setOpen("restore")}>Restore from a backup</button><button className="row" onClick={() => setOpen("bin")}>Bin</button><button className="row" onClick={() => call("local", { id: "onboarded", value: false })}>Run the setup again</button>{phone && <button className="row" onClick={() => setOpen("log")}>Pin test log</button>}</section>
+
+      <About />
       {open === "backup" && <Backup host={host} close={() => { setOpen(undefined); refresh(); }} say={say} />}
       {open === "restore" && <RestoreSheet close={() => setOpen(undefined)} say={say} />}
       {open === "bin" && <Bin close={() => setOpen(undefined)} />}
